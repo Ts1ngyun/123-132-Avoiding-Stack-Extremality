@@ -1,0 +1,241 @@
+M06 verification on Darwin arm64
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Building ExtremalStack
+Building StackMachine
+Building HighFactor
+Building PrefixPruning
+Building ClassicalGuardAudit
+Building RecordSuffix
+Building RecordMotion
+Building TargetPositions
+Building MidpointTime
+Building ExtremalTime
+Building MaximalBijection
+Building OrdinaryBijection
+Building PeriodicTargets
+Building MaximalWitness
+Building ZhangCounting
+Building ZhangStructure
+Building ZhangOriginal
+Prometheus.ExtremalStack.Bag.allowed axioms: Quot.sound, propext
+Prometheus.ExtremalStack.Bag.simple axioms: Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.count_even axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.first_at_three_four axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.last_rank_bijection axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.last_rank_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.maximizers_eq axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.minimally_sorted_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.pass_agrees axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.run_agrees axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.standardized_prefix_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.standardizes_prefix axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.structure_all_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.structure_large axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.structure_one axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.structure_three_four axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.structure_two axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.tail_from_three axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ZhangOriginal.wrapped_two_counterexample axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.above_clip axioms: Quot.sound, propext
+Prometheus.ExtremalStack.above_comp axioms: Quot.sound, propext
+Prometheus.ExtremalStack.above_then_weak axioms: Quot.sound, propext
+Prometheus.ExtremalStack.accepted_family axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.accepted_insert axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.actual_high_head axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.actual_low_head axioms: propext
+Prometheus.ExtremalStack.actual_midpoint_grammar axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.actual_midpoint_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.actual_one_heap axioms: propext
+Prometheus.ExtremalStack.actual_one_split axioms: propext
+Prometheus.ExtremalStack.actual_one_west axioms: Quot.sound, propext
+Prometheus.ExtremalStack.actual_west_reduction axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.after_midpoint_last axioms: Quot.sound, propext
+Prometheus.ExtremalStack.all_converge axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.allowed_weak axioms: Quot.sound, propext
+Prometheus.ExtremalStack.append_high axioms: Quot.sound, propext
+Prometheus.ExtremalStack.bag_iter axioms: Quot.sound, propext
+Prometheus.ExtremalStack.bag_pass axioms: Quot.sound, propext
+Prometheus.ExtremalStack.band_clip_high axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.band_clip_low axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.band_count axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.band_len axioms: propext
+Prometheus.ExtremalStack.band_mem axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.band_no_high axioms: propext
+Prometheus.ExtremalStack.band_west axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.before_at axioms: propext
+Prometheus.ExtremalStack.block_transition axioms: Quot.sound, propext
+Prometheus.ExtremalStack.blocks_size axioms: Quot.sound, propext
+Prometheus.ExtremalStack.body_perm axioms: Quot.sound, propext
+Prometheus.ExtremalStack.bump_alphabet axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.bump_lower axioms: Quot.sound, propext
+Prometheus.ExtremalStack.canonical_fixed axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.cap_high axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.cap_low axioms: propext
+Prometheus.ExtremalStack.capture_from_start axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.capture_iter axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.capture_step axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.clean_fixed_blocks axioms: propext
+Prometheus.ExtremalStack.clean_remainder axioms: Quot.sound, propext
+Prometheus.ExtremalStack.clip_alphabet axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.clip_bump axioms: Quot.sound, propext
+Prometheus.ExtremalStack.contains_low axioms: Quot.sound, propext
+Prometheus.ExtremalStack.countAbove_append axioms: propext
+Prometheus.ExtremalStack.countAbove_nil axioms: (none)
+Prometheus.ExtremalStack.count_choices axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.count_extension axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.count_letters axioms: Quot.sound, propext
+Prometheus.ExtremalStack.count_threshold_iff_new_triple axioms: Quot.sound, propext
+Prometheus.ExtremalStack.delete_high axioms: Quot.sound, propext
+Prometheus.ExtremalStack.descent_clip_first axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.descent_count axioms: Quot.sound, propext
+Prometheus.ExtremalStack.descent_has axioms: Quot.sound, propext
+Prometheus.ExtremalStack.descent_lows axioms: propext
+Prometheus.ExtremalStack.dist_nonrecord axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.dist_upper axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.distinct_sides axioms: Quot.sound, propext
+Prometheus.ExtremalStack.domain_append_iff axioms: Quot.sound, propext
+Prometheus.ExtremalStack.exact_worst_time axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.example_maximal axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.example_ordinary axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.extreme_allowed axioms: Quot.sound, propext
+Prometheus.ExtremalStack.extreme_suffix axioms: Quot.sound, propext
+Prometheus.ExtremalStack.factor_buffer axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.find_block axioms: propext
+Prometheus.ExtremalStack.fixed_dist axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.fixed_order axioms: Quot.sound, propext
+Prometheus.ExtremalStack.fixed_perm axioms: (none)
+Prometheus.ExtremalStack.fixed_size axioms: Quot.sound, propext
+Prometheus.ExtremalStack.full_convergence axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.full_end_high axioms: Quot.sound, propext
+Prometheus.ExtremalStack.full_formula axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.full_iter axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.full_of_captured axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.full_pass axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.full_stays axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.grammar_actual_midpoint axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.guarded_prefix axioms: Quot.sound, propext
+Prometheus.ExtremalStack.heap_cartesian axioms: Quot.sound, propext
+Prometheus.ExtremalStack.heap_insertFront axioms: Quot.sound, propext
+Prometheus.ExtremalStack.high_factor axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.high_machine axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.high_prefix_after axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.inorder_cartesian axioms: propext
+Prometheus.ExtremalStack.inorder_insertFront axioms: propext
+Prometheus.ExtremalStack.insert_clip axioms: Quot.sound, propext
+Prometheus.ExtremalStack.insert_injective axioms: Quot.sound, propext
+Prometheus.ExtremalStack.interleave_append axioms: propext
+Prometheus.ExtremalStack.iterate_add axioms: propext
+Prometheus.ExtremalStack.iterate_factor axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.iterate_perm axioms: propext
+Prometheus.ExtremalStack.iterate_right axioms: propext
+Prometheus.ExtremalStack.keep_highs axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.labels_determine axioms: propext
+Prometheus.ExtremalStack.last_is_head axioms: Quot.sound, propext
+Prometheus.ExtremalStack.legal_push_iff axioms: Quot.sound, propext
+Prometheus.ExtremalStack.less_implies_atMost axioms: Quot.sound, propext
+Prometheus.ExtremalStack.lifted_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.low_succ axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.lower_bump axioms: Quot.sound, propext
+Prometheus.ExtremalStack.machine_perm axioms: propext
+Prometheus.ExtremalStack.mark_formula axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.marked_all axioms: Quot.sound, propext
+Prometheus.ExtremalStack.marked_blocks axioms: Quot.sound, propext
+Prometheus.ExtremalStack.marked_count axioms: Quot.sound, propext
+Prometheus.ExtremalStack.max_iff_midpoint axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.maximal_append_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.maximal_delete axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.maximal_head axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.maximal_suffix axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.maximum_factor axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.maximum_language axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.mem_descent axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.mem_prefix axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.midpoint_alternatives axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.min_output axioms: Quot.sound, propext
+Prometheus.ExtremalStack.minimalList_nodup axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.minimalList_spec axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.minimal_accepted axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.minimum_exists axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.motion axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.multiple_return axioms: propext
+Prometheus.ExtremalStack.no_high_descent axioms: propext
+Prometheus.ExtremalStack.normal_cars axioms: (none)
+Prometheus.ExtremalStack.normal_count axioms: propext
+Prometheus.ExtremalStack.normal_fixed axioms: (none)
+Prometheus.ExtremalStack.normal_order axioms: Quot.sound, propext
+Prometheus.ExtremalStack.normal_shift axioms: propext
+Prometheus.ExtremalStack.ordered_after axioms: (none)
+Prometheus.ExtremalStack.ordered_earlier axioms: Quot.sound, propext
+Prometheus.ExtremalStack.ordered_subset axioms: (none)
+Prometheus.ExtremalStack.ordinary_insert_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ordinary_projection axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.ordinary_undo axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.pair_dist axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.pass_still_settled axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.perm_simple axioms: Quot.sound, propext
+Prometheus.ExtremalStack.permutations_complete axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.permutations_nodup axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.place_next axioms: Quot.sound, propext
+Prometheus.ExtremalStack.process_anchor axioms: propext
+Prometheus.ExtremalStack.process_append axioms: propext
+Prometheus.ExtremalStack.process_perm axioms: propext
+Prometheus.ExtremalStack.process_two_bottom axioms: Quot.sound, propext
+Prometheus.ExtremalStack.putative_high axioms: Quot.sound, propext
+Prometheus.ExtremalStack.rank_count axioms: propext
+Prometheus.ExtremalStack.raw_append_iff axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.raw_blocks axioms: Quot.sound, propext
+Prometheus.ExtremalStack.raw_delete axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.raw_extremal_head axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.raw_extremal_suffix axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.raw_maximum_is_cyclic axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.raw_project axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.record_at axioms: Quot.sound, propext
+Prometheus.ExtremalStack.recover_low axioms: (none)
+Prometheus.ExtremalStack.reduce_boundary axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.reduce_boundary_of_allowed axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.right_at axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.right_input axioms: Quot.sound, propext
+Prometheus.ExtremalStack.rotate_complete axioms: propext
+Prometheus.ExtremalStack.rotate_fixed axioms: (none)
+Prometheus.ExtremalStack.rotate_form axioms: propext
+Prometheus.ExtremalStack.rotate_prefix axioms: propext
+Prometheus.ExtremalStack.sentinel_output axioms: Quot.sound, propext
+Prometheus.ExtremalStack.settle_step axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.settle_zero axioms: propext
+Prometheus.ExtremalStack.settled_canonical axioms: Quot.sound, propext
+Prometheus.ExtremalStack.settled_forever axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.shift_append axioms: propext
+Prometheus.ExtremalStack.shift_perm axioms: (none)
+Prometheus.ExtremalStack.simple_left axioms: Quot.sound, propext
+Prometheus.ExtremalStack.simple_right axioms: Quot.sound, propext
+Prometheus.ExtremalStack.small_head_exceptions axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.staircase axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.strict_of_weak axioms: Quot.sound, propext
+Prometheus.ExtremalStack.strong_blocks axioms: Quot.sound, propext
+Prometheus.ExtremalStack.target_iff_periodic axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.too_few_lows axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.trailing_high_iff axioms: Quot.sound, propext
+Prometheus.ExtremalStack.trimAt_split axioms: propext
+Prometheus.ExtremalStack.trim_two_all axioms: Quot.sound, propext
+Prometheus.ExtremalStack.weak_trans axioms: Quot.sound, propext
+Prometheus.ExtremalStack.west_highs axioms: propext
+Prometheus.ExtremalStack.west_perm axioms: Quot.sound, propext
+Prometheus.ExtremalStack.west_shape axioms: Quot.sound, propext
+Prometheus.ExtremalStack.zhang_base axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.zhang_conjecture_4_3 axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.zhang_conjecture_4_4 axioms: Classical.choice, Quot.sound, propext
+Prometheus.ExtremalStack.zhang_large axioms: Classical.choice, Quot.sound, propext
+PASS 17 modules, 208 public theorem types and axiom closures, direct semantic examples.
+Python 3.9.6
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+PASS boundary.tsv
+PASS {"extreme_counts": {"1": [1, 1, 1, 1], "2": [1, 1, 1, 1], "3": [5, 5, 5, 5], "4": [44, 44, 44, 44]}, "generalized_words_checked": 29800, "raw_extreme_counts": {"1": 1, "2": 2, "3": 2, "4": 6, "5": 6, "6": 24, "7": 120, "8": 600}, "raw_quotient_commutations": 409112}
+PASS paired_depth_results.csv
+PASS paired quotient census through order 16.
+PASS independent-ordinary.tsv
+PASS independent-quotient.tsv
+PASS independent-depths.tsv
+PASS independent-rotation.tsv
+PASS manuscript table (8 pairs) and both full depth distributions (orders 1 through 10).
+PASS 4037913 ordinary inputs; 93646829 quotient inputs.
+All requested checks passed.

@@ -1,0 +1,11 @@
+n	permutations	dmax	maximizers	periodic_points	cycles	cycle_period_min	cycle_period_max	quotients	lifts_each	projection_errors	first_target_errors	target_periodic_errors	lift_errors	append_errors_even	structure_failures_among_max	depth_histogram_0_up
+1	1	0	1	1	1	1	1	1	1	0	0	0	0	-	0	1
+2	2	0	2	2	1	2	2	1	2	0	0	0	0	0	1	2
+3	6	2	2	2	1	2	2	3	2	0	0	0	0	-	2	2,2,2
+4	24	2	6	6	2	3	3	4	6	0	0	0	0	0	6	6,12,6
+5	120	4	6	6	2	3	3	20	6	0	0	0	0	-	0	6,6,54,48,6
+6	720	4	24	24	6	4	4	30	24	0	0	0	0	0	0	24,48,384,240,24
+7	5040	6	120	24	6	4	4	210	24	0	0	0	0	-	0	24,24,216,2160,2064,432,120
+8	40320	6	600	120	24	5	5	336	120	0	0	0	0	0	0	120,240,1920,20280,14640,2520,600
+9	362880	8	5280	120	24	5	5	3024	120	0	0	0	0	-	0	120,120,1080,10800,145440,146400,38400,15240,5280
+10	3628800	8	31680	720	120	6	6	5040	720	0	0	0	0	0	0	720,1440,11520,121680,1705680,1350720,299520,105840,31680

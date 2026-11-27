@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\hypersetup{pdftitle={A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack},
+  pdfauthor={Project Prometheus},pdfsubject={Combinatorics and formal verification}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\Size}{\lvert}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.4em}
+\title{A quotient-word proof and Lean verification of extremality\\
+for the $(123,132)$-avoiding stack}
+\author{Project Prometheus}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\M_N$ consist of the permutations of length $N$ requiring the maximum
+number of iterations of the $(123,132)$-avoiding stack to reach a periodic
+orbit. We give a quotient-word proof and a Lean verification of the
+trailing-rank bijection already described in a public argument by
+Shivam Patel. It gives Zhang's relation $|\M_{2m}|=(m+1)|\M_{2m-1}|$
+for every $m\ge1$. Given an extremal permutation of odd length, one may
+append any of $m+1$ final ranks after raising the preceding ranks accordingly.
+Every even extremal permutation has a unique representation of this kind.
+Coalescing high ranks gives a stack on multiset words whose extremal inputs
+satisfy a recursion involving West's stack map with the order reversed.
+The recursion also determines the position of the least entry and the
+admissible end ranks in Zhang's structural conjecture. We prove the
+structural assertion for $N\ge5$ and exhibit the small exceptions to its
+unrestricted wording. A Lean formalization checks both conclusions from
+the executable push/pop rule.
+\end{abstract}
+\noindent\textit{Keywords.} Permutation patterns, stack sorting, bijective enumeration.
+
+\section{Introduction}
+
+Read a permutation from left to right. Push its next entry onto a single
+stack whenever the resulting stack, read from top to bottom, avoids the
+two classical patterns $123$ and $132$. Otherwise pop the top entry to
+the output and retry the same input. Finally pop the remaining stack.
+Write $T(w)$ for the output. The first member of a newly created forbidden
+triple would be the new top $x$, so the push is allowed exactly when at
+most one old stack entry is larger than $x$. Throughout, positions and
+ordinary permutation values start at one. Define
+\[
+ d(w)=\min\{t\ge0:T^t(w)\ \hbox{is periodic}\},\qquad
+ \M_N=\{w\in S_N:d(w)=\max_{v\in S_N}d(v)\}.
+\]
+Berlow characterized the periodic points of this map~\cite{berlow}.
+Zhang proved that its maximum transient is $2\lfloor(N-1)/2\rfloor$,
+and asked for the shape and number of the maximizers~\cite[Conjectures~4.3--4.4]{zhang}.
+
+\begin{theorem}\label{thm:ordinary}
+Let $m$ be a positive integer and let $v=v_1\cdots v_{2m}\in S_{2m}$. Then $v\in\M_{2m}$ if and
+only if $v_{2m}\ge m$ and $\st(v_1\cdots v_{2m-1})\in\M_{2m-1}$.
+In particular $|\M_{2m}|=(m+1)|\M_{2m-1}|$.
+\end{theorem}
+Here $\st$ replaces the entries by their ranks in the indicated subword.
+The inverse construction chooses the final rank $r$, increases each old
+entry at least $r$ by one, and appends $r$. For example, the extremizer
+$123$ gives $1342$, $1243$, and $1234$ for $r=2,3,4$, respectively.
+The last letter gives the chosen rank; standardizing the remaining prefix recovers the unique parent.
+\begin{theorem}\label{thm:structure}
+If $N\ge5$ and $v\in\M_N$, then $v_1\ge\lfloor(N+1)/2\rfloor$.
+For odd $N$, the entry $1$ is in position $N-2$ and both following
+entries are at least $\lfloor(N+1)/2\rfloor$. For even $N$, the entry
+$1$ is in position $N-3$ and all three following entries are at least
+that threshold.
+\end{theorem}
+Zhang uses cyclic indexing, including at small orders
+\cite[Section~2]{zhang}. The unrestricted structural conjecture holds
+at $N=1$ and fails at precisely $N=2,3,4$. At $N=2$ the permutations
+$12$ and $21$ form a cycle, so both maximize the transient (zero).
+The even-order condition $v_{N-3}=1$ fails for $21$, since
+$v_{-1}=v_1=2$. At $N=3,4$ every extremizer begins with $1$ and violates the
+first-entry condition. At those two lengths the one-low case below also
+shows that all the remaining clauses hold: the $1$ is first and all
+subsequent entries are at least $2$. These exceptions concern the structural statement
+only; the counting formula includes $m=1$. A September 2026 computational
+note had already reported the three exceptional orders, checked the structural
+conditions for $5\le N\le8$, and verified the counting relation for
+$m\le4$~\cite{trureturing}.
+
+Patel's public solution to Zhang's counting conjecture \cite{patel}
+gives the pointwise bijection of Theorem~\ref{thm:ordinary},
+including its inverse and all admissible final ranks. Its equation (5)
+also states the ordinary midpoint criterion. For $k\ge2$, the initial
+prefix of length $2k-1$ in its Section~2 begins above $k$, ends in $1$
+and contains every low rank. Thus the large-order structure in
+Theorem~\ref{thm:structure} follows from that argument as well.
+Here we study the projected transformation for arbitrary fixed cutoff
+$k$, prove an extremal-word recursion, and check the implications
+in Lean starting from the classical pattern guard. The odd-order counts
+are not given by a closed formula here. Zhang's Conjecture 4.5 concerns
+a separate enumeration. In fact, Patel's equation (2) bounds the
+permanent placement time for each rank $i$ when $N\ge2i+1$.
+Once the factor identity below is available, choose one lift to a permutation
+and apply that bound to each retained rank $i\le k$. Since the projected target is fixed,
+the first simultaneous placement of all $k$ ranks is permanent.
+Only rank $k$ can take the full $2k$ passes. Thus the general
+quotient midpoint test also follows from that rankwise criterion and
+the factor identity. We include a proof on quotient words for use in
+the recursive recognition argument. The factor identity describes every
+output position at every iteration, including on nonmaximizing inputs.
+Our recognition step instead splits at the minimum and applies the
+order-reversed hare map to both pieces. Patel's prefix argument tracks
+only the entries needed to decide the midpoint event. Its localization
+also explains stability under adding a high rank beyond the decisive
+prefix.
+
+For example, $4235167$ and $4325167$ have the same required first
+entry and the same final three entries. Their transients are six and five,
+respectively. Thus the shape conditions alone do not recognize the
+maximizers at length seven, as Zhang observed.
+
+The proof has two steps. We retain the smallest letters and merge all
+larger ones. On the resulting words, a test halfway to the target
+characterizes the extremizers and gives a recursion on the number of
+retained letters. We then lift the recursion to ordinary permutations,
+where the original high ranks rotate in their cyclic order on the periodic orbit.
+
+\section{A quotient with one repeated high letter}
+
+Fix $k\ge1$, $N\ge2k+1$. Write $C_k$ for the letterwise projection which
+retains $1,\ldots,k$ and sends everything larger to $\HH$, where
+$\HH>k$. Each quotient word has length $N$, contains each low letter
+$1,\ldots,k$ exactly once, and has $N-k$ copies of $\HH$. On the quotient use the two-larger-entries rule \emph{with
+multiplicity}. Thus two copies of $\HH$ do obstruct a lower letter.
+The classical three-distinct-rank pattern predicate on the quotient
+would give a different transformation. Write $T$ also for the induced
+stack map defined by this count.
+
+\begin{lemma}\label{lem:factor}
+For every ordinary permutation $w$, $C_kT(w)=T(C_kw)$.
+\end{lemma}
+\begin{proof}
+Consider the run of high inputs immediately following a low input $y$.
+When $y$ was pushed, at most one larger item lay below it. A high
+input cannot pop $y$ when it reaches the top, since at most one item
+below $y$ can exceed that high input. Consequently all early emissions
+during this run come from high entries of the run. The projected machine
+pushes the entire run. In the original machine at least its last entry
+survives at the top if the run is nonempty.
+
+Let $x$ be the next low input. The older stack, excluding this run, has
+the same projected order from top to bottom in both machines, by induction. Write $d$ for the number of high entries emitted early from the current
+run by the ordinary machine. The projected stack holds $d$ additional
+copies of $\HH$ above the common older stack, and the ordinary output
+has the corresponding $d$ additional high letters. If an older
+entry exceeds $x$, all high entries of the run still in the stack are
+popped. Otherwise exactly one of them remains. The combined emissions
+from the run, the older stacks, and all comparisons for the continuation
+now agree after projection. For the initial run use an empty older
+stack. A terminal run is exhausted before older entries at the final
+drain. Empty runs need only the ordinary comparison on the common
+projected stack. This proves the identity.
+\end{proof}
+
+Call the positions $N-2i+1$, $1\le i\le k$, the target slots of their
+respective low letters. Write $\tau(w)$ for the least number of passes needed to occupy all these slots. The entries outside the slots are all $\HH$ once
+the quotient word reaches the target. We shall need the following
+extension of the extremal-time analysis behind Zhang's order theorem.
+The record blocks below serve the role of the valley blocks in
+\cite[Section~3]{zhang}. The midpoint \emph{equivalence} will provide a
+test for all extremizers that can be applied recursively.
+Zhang already uses the midpoint head for a particular witness
+\cite[Lemmas 3.8--3.9]{zhang}.
+\begin{theorem}\label{thm:mid}
+Every quotient word reaches its target in at most $2k$ passes. Its
+first entrance is at $2k$ if and only if $T^{k-1}(w)$ starts with $k$.
+\end{theorem}
+
+\section{Record blocks and the midpoint}
+
+A record is a strict left-to-right minimum. An admissible suffix consists
+of low records $r_1>\cdots>r_s$ in order, each optionally followed by
+one larger letter, its carrier $u_i$. A carrier can be a low letter.
+The preceding prefix $P$ is nonempty since the suffix has length at
+most $2k<N$. If $P$ starts with $a$, write $E(P)$ for $T(P)$ with
+its final entry $a$ removed. The original bottom $a$ cannot be popped
+early because a stack of length one always accepts the next input.
+
+\begin{lemma}\label{lem:blocks}
+For an admissible suffix, with $u_i$ either empty or a single letter,
+\begin{equation}\label{eq:blocks}
+ T(P r_1u_1\cdots r_su_s)=E(P)u_1r_1\cdots u_sr_s a.                 
+\end{equation}
+After $t$ passes, $0\le t\le k$, there exists an admissible suffix
+containing every entry $1,\ldots,t$.
+\end{lemma}
+\begin{proof}
+A new strict record pops every stack entry except its bottom $a$.
+Following that record, its possible carrier may be pushed immediately.
+The next record clears first the carrier and then the record. The same
+order holds at the final drain, which also releases $a$. This proves (1).
+
+For the second assertion start with the empty suffix. Every inherited
+record in~\eqref{eq:blocks} remains a record: all earlier old blocks and $P$ had
+larger entries, and its own old carrier, if present, is larger too.
+Between successive inherited records there is only one possible letter.
+If smaller than the preceding record it becomes a new record. Otherwise
+it is its carrier. At the right end $a$ is a valid carrier if there was
+an old record.
+
+Suppose the old suffix contains $1,\ldots,t$, and put $j=t+1$.
+If $j$ is already in that suffix, every letter of $E(P)$ exceeds $j$.
+If the leading $u_1$ exists and is at most $j$, it can therefore be
+included as a new record. A larger leading carrier can stay outside.
+All required lows are captured. If $j$ belongs to $P$ and is different
+from $a$, it is $P$'s minimum. It remains directly above the bottom
+after it is pushed, so $E(P)$ ends in $j$. Start the new suffix at this
+$j$ and include the old blocks by the same rule. If $j=a$, the output
+ends with $j$ and every letter of $E(P)$ is larger than $j$. Include
+any required leading carrier as a record and append the anchor. If
+there were no old blocks, the nonfirst minimum gives the final pair
+$j,a$, and a first minimum gives the final record $a$. This completes
+the induction.
+\end{proof}
+
+Once all lows are captured, the remaining prefix is a nonempty run of
+$\HH$. Formula~\eqref{eq:blocks} preserves full capture: a leading low carrier can be
+included as a record; a leading $\HH$ can instead join the prefix.
+In this regime each record with a carrier stays in its position, each
+record without a carrier moves left one position, and each old carrier
+moves left two positions. The low records in the suffix persist in all later passes.
+
+\begin{lemma}\label{lem:settle}
+Starting from full capture, the slots of $1,\ldots,j$ stabilize within
+$j$ passes. If the starting word ends in $\HH$, they stabilize within
+$j-1$ passes, for $1\le j\le k$.
+\end{lemma}
+\begin{proof}
+If the smaller slots are fixed, write the final $2(j-1)$ positions as
+$(j-1)c_{j-1}\cdots 1c_1$. Suppose $j$ is in the preceding prefix,
+away from its first position. It is the prefix minimum, so $E(P)$
+ends in $j$. Formula~\eqref{eq:blocks} fixes $j$ at $N-2j+1$ on the next pass and
+preserves the lower slots. Indeed, the lower slots and their
+intervening letters form a record suffix: each intervening letter
+exceeds $j-1$, since all of $1,\ldots,j-1$ occupy their
+specified slots. The length of the remaining prefix is $N-2j+2$;
+its minimum $j$, when nonfirst, ends $E(P)$ at position $N-2j+1$.
+Once all slots through $j$ are occupied, formula~\eqref{eq:blocks} on this enlarged
+record suffix proves their permanence. The prefix starts with $\HH$ whenever all
+lows are captured.
+
+Induct on $j$. At time $j-1$, the smaller slots are fixed. A record
+$j$ is before every smaller letter and must be in the preceding prefix.
+If $j$ is still a carrier, it has moved left twice per pass, so its
+position is at most $N-2j+2$, which also lies in that prefix. For $j=1$
+the nonfirst minimum directly reaches the penultimate position.
+
+If the original final entry was $\HH$, the final record was $1$ and
+the initial final pair was $1\HH$. Thus $1$ starts in its slot and any
+other low starts at position at most $N-2$. In the same induction for
+$j\ge2$ use time $j-2$. A remaining carrier has position at most
+$(N-2)-2(j-2)=N-2j+2$. The record case is unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mid}]
+By Lemma~\ref{lem:blocks}, at time $k-1$ the first entry is either
+$\HH$ or $k$. At time $k$ all lows are captured, so Lemma~\ref{lem:settle}
+gives the general $2k$ bound. If the earlier first entry was $\HH$,
+time $k$ ends in $\HH$ and at most $k-1$ further passes are needed.
+If it was $k$, time $k$ ends in $k$. In the next $k-1$ passes this
+entry can move left by at most $2k-2$ places. Its target lies $2k-1$
+places from the right end. Permanence and the upper bound now force
+first entrance at exactly $2k$.
+\end{proof}
+
+
+\section{A recursion for all extremal inputs}
+
+Call a prefix $P$ active if it is the whole word or its next letter
+is smaller than every entry of $P$. Then $T(w)$ starts with $E(P)$:
+a smaller boundary pops the portion of $P$'s stack above the bottom,
+in exactly the order in which that portion would have drained.
+
+\begin{lemma}\label{lem:anchors}
+If $T^{k-1}(w)$ starts in $k$, the heads of the whole iterated words at times $0,\ldots,k-2$
+are all $\HH$. There is a sequence of active prefixes which, on each
+of these passes, loses exactly its first $\HH$ and its least low letter.
+\end{lemma}
+\begin{proof}
+Start with the whole word. In an active prefix containing lows let
+$m$ be its minimum and $a$ its head. If $a\ne m$, then
+$T(P)=Qma$, so $Q$ is the next active prefix. One low is removed, as
+well as $a$, and at most one $\HH$. If $a=m$ and another low remains,
+write $P=aR$. The bottom $a$ affects no comparisons on $R$ and
+$T(P)=T(R)a$. Let $m'$ be the minimum of $R$. If $R$ starts with $m'$,
+then $T(R)$ ends in $m'$; otherwise it ends in $m'$ followed by $R_1$.
+Keep the part before $m'$. Its next boundary is smaller than everything
+retained. At least two lows are removed and at most one $\HH$. If $a=m$
+is the sole low, $E(P)$ consists entirely of the highs of $P$.
+
+While lows remain, one pass therefore removes at least one low and at
+most one high. A low head with at least two remaining lows removes
+an extra low. An initial run of $p$ highs guarantees a run of at
+least $p-1$ highs at the next head: the next low pops $p-1$ such
+entries before its push, or the whole word consists of highs. Thus if
+the lows have run out by time $u\le k-1$, at least $N-k-u$ leading
+highs remain at that time and at least $N-2k+1>0$ remain at time $k-1$.
+A low head before time $k-1$ would exhaust the lows by then, whether
+or not it was their sole survivor. This contradicts the final head $k$.
+At every earlier pass the head must be high, so the first case removes
+exactly that head and the minimum.
+\end{proof}
+
+Write $F$ for the one-larger-entry stack: before pushing $x$, pop
+while the top exceeds $x$. On distinct letters this is West's map with the
+value order reversed. Equal letters may be pushed onto each other, so
+on words it is the order-reversed \emph{hare} map of Defant and
+Kravitz~\cite[Definition~1.1]{dk}. It fixes $\HH^b$ and satisfies
+\[
+ F(LmR)=F(L)F(R)m
+\]
+for a unique minimum $m$. Indeed $m$ empties the previous stack and
+then serves as the bottom for $R$. Consequently any $F$-image of
+a word containing a low ends in its minimum. Above an initial $\HH$,
+the original stack acts as $F$ because that bottom already exceeds
+every proposed low. The active stack above this bottom is weakly
+decreasing from top to bottom: it pops larger tops before pushing a low,
+and an incoming high may join any existing highs. This invariant makes
+the top comparison sufficient. In particular,
+\begin{equation}\label{eq:child}
+ T(\HH L1R)=F(L)F(R)\,1\HH.                                      
+\end{equation}
+The same prefix identity holds at a smaller boundary, by the active
+prefix observation. A reduction above a persistent bottom letter also
+occurs for a different forbidden set in Mi, Xu and Yang~\cite[Lemma~4.1]{mxy}.
+Here the extremal-time condition forces the high bottom at each reduction.
+
+\begin{corollary}\label{cor:recursive}
+Let $\A_{k,N}$ be the quotient words whose first target time is $2k$. For $k=1$ its sole
+member is $1\HH^{N-1}$. For $k\ge2$, a word belongs to $\A_{k,N}$
+if and only if it is $\HH L1R$ and $F(L)F(R)$, with each remaining
+low decreased by one, belongs to $\A_{k-1,N-2}$.
+\end{corollary}
+\begin{proof}
+The base case follows from the midpoint test. Compare two runs, one
+on the child alone and one starting just after~\eqref{eq:child} on the whole word.
+Both have the same active prefix $P=F(L)F(R)$: in the second run its
+next letter is $1$. Whenever this common prefix starts high and has
+minimum $b$, both next outputs start with $E(P)=Qb$, where $Q$ consists
+of the entries left after removing the head and the minimum. If $Q$ is
+nonempty, it is active in both outputs because $b$ is smaller than
+every entry of $Q$.
+
+For an extremal parent, Lemma~\ref{lem:anchors} supplies the successive
+high heads in the whole run. Applying the common-prefix calculation at
+each step gives the same heads in the child run, including the final
+low head $k$. By Theorem~\ref{thm:mid} this is the child's extremal
+midpoint after relabelling. Conversely, for an extremal child the lemma
+supplies the high heads in the child run; the same calculation now
+forces those heads, and then $k$, in the whole run. Its midpoint is
+therefore extremal as well. At $k=2$ the first common head already
+gives the required test.
+\end{proof}
+
+Here extremality refers to first reaching the target at $2k$
+(at $2k-2$ for the child). To identify this set with the actual
+maximizers, it remains to prove attainment.
+For each $(k,N)$ the bound is attained by $\HH^{k-1}k(k-1)\cdots1\,\HH^{N-2k+1}$:
+its child has the same form, since $F$ fixes a decreasing low sequence
+preceded by highs. Indeed, at $k=1$ this is the unique base word.
+When $k\ge2$, the child's terminal high count is
+$(N-2)-2(k-1)+1=N-2k+1$, unchanged.
+
+\section{The trailing-letter bijection}
+
+\begin{theorem}\label{thm:append}
+Put $h=N-2k+1$. Each member of $\A_{k,N}$ ends in $1\HH^h$. If $k\ge2$
+it starts in $\HH$. Appending $\HH$ is a bijection
+$\A_{k,N}\longrightarrow\A_{k,N+1}$.
+\end{theorem}
+\begin{proof}
+Induct on $k$ simultaneously for all $N\ge2k+1$. The assertion at
+$k=1$ is immediate. Write an extremal word as $\HH L1R$ using
+Corollary~\ref{cor:recursive}. Its child $F(L)F(R)$ ends in
+$2\HH^h$, by induction. A nonempty $F$-image involving a low ends in
+a low, so $R$ contains no low. It cannot be empty since $F(L)$ would
+then end in $2$, whereas the child ends in $\HH$. All remaining lows belong to $L$. Thus $F(L)$ ends
+in $2$, and necessarily $R=\HH^h$. In particular an appended high
+also appends precisely one high to the child.
+
+For the forward implication append a high to the child and use its
+inductive extremality. Conversely an extremal parent of length $N+1$
+has its $1$ followed by $\HH^{h+1}$. Deleting its last high has the
+same effect on the child, which stays extremal at length $N-2$ by
+induction. The resulting shorter parent is therefore extremal.
+Appending and deleting are inverse operations.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:ordinary} and \ref{thm:structure}]
+Take $k=\lfloor(N-1)/2\rfloor$ and $N\ge3$. The target slots characterize
+periodic ordinary permutations, as in Berlow's theorem. There is also
+a direct proof here. At target the prefix has one or two high-rank
+entries. Its $E(P)$ is its tail. Applying~\eqref{eq:blocks} on the \emph{ordinary}
+alphabet shows that the high ranks, in their reading order, are rotated
+left by one, as in Berlow's description \cite[Lemma~4.3]{berlow}, with all low slots fixed. After $N-k$ such rotations the
+ordinary word recurs. Until the first target time, a positive return
+is impossible: a later visit to the target and permanence would put
+the earlier word at target as well. Thus the quotient first-target time
+equals the ordinary transient. Each quotient word lifts to exactly
+$(N-k)!$ ordinary permutations by assigning its distinct high ranks
+to the high positions.
+Lemma~\ref{lem:factor} and Theorem~\ref{thm:mid} ensure that every
+ordinary word reaches such a target.
+
+For $N=2m-1,2m$ the retained lows are the same $1,\ldots,m-1$.
+By Theorem~\ref{thm:append} the last symbol of an extremal even word
+is high, and removing it gives exactly an extremal odd word. After
+distinguishing the high ranks, deleting such an entry and standardizing
+preserves every low label. The possible final ranks are exactly
+$m,\ldots,2m$, giving the asserted bijection. At $m=1$ all one- and
+two-letter permutations are periodic, and appending either final rank
+gives the two permutations of length two. For $N\ge5$, $k\ge2$;
+the first high, and the tails $1\HH^2$ and $1\HH^3$, give the
+three shape assertions. At $N=3,4$ the extremal quotient starts
+with its sole low $1$, in particular for the identity permutations.
+\end{proof}
+
+\section{Checks and formal proof}
+OpenAI Codex agents developed the arguments, programs and formal proofs.
+Separate AI review runs reconstructed the paper proof, inspected theorem
+types, and used separately implemented enumerators. The project initiator
+organized this process. The ordinary inputs were checked exhaustively
+through length ten. Through
+length sixteen we also compared the actual quotient machine with an
+independent recursive recognizer on every word. At length sixteen the
+comparison covers $57\,657\,600$ words. Table~\ref{tab:counts} gives the
+resulting cardinalities, using $(N-k)!$ distinct lifts per quotient word
+where ordinary inputs were not individually enumerated. The last
+column is the common number of extremal quotient words in each pair
+of lengths; for $m=1$ it uses the singleton all-high quotient.
+\begin{table}[ht]
+\centering
+\caption{Extremal counts for successive odd and even lengths.}\label{tab:counts}
+\begin{tabular}{r r r r}
+\toprule
+$m$ & $|\M_{2m-1}|$ & $|\M_{2m}|$ & quotient count\\
+\midrule
+1&1&2&1\\2&2&6&1\\3&6&24&1\\4&120&600&5\\
+5&5\,280&31\,680&44\\6&403\,920&2\,827\,440&561\\
+7&47\,265\,120&378\,120\,960&9\,378\\
+8&7\,824\,862\,080&70\,423\,758\,720&194\,069\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A companion development in Lean 4.19.0 checks the following chain from
+source. The operational definitions implement trim, push, and final
+drain. The independent \lean{ClassicalGuardAudit} also proves the equivalence
+between the threshold test and legal push for the two actual classical
+subsequence patterns on any distinct legal stack. The formalization models ordinary
+permutations as words with the same multiset as a consecutive range of
+finite ranks, and defines periodicity by the existence of a positive
+iterate returning to the identical word.
+\begin{itemize}
+\item \lean{HighFactor} proves projection for every iterate.
+\lean{StackMachine} identifies $F$ with minimum Cartesian-tree postorder.
+\lean{RecordSuffix}, \lean{RecordMotion}, \lean{TargetPositions} and
+\lean{MidpointTime} prove capture, motion and stabilization.
+\lean{ExtremalTime} proves the midpoint equivalence.
+\item \lean{PrefixPruning} proves the midpoint/grammar equivalence;
+\lean{ExtremalStack} proves the append/delete grammar. \lean{MaximalBijection}
+and \lean{OrdinaryBijection} prove the quotient and ordinary pointwise
+bijections. \lean{PeriodicTargets} proves the target/periodic equivalence,
+and \lean{MaximalWitness} proves attainment of the worst time.
+\item \lean{ZhangCounting} proves completeness and absence of duplicates
+in its full permutation enumeration and proves
+\lean{zhang_conjecture_4_4} for every $m>0$.
+\lean{ZhangStructure} proves \lean{zhang_conjecture_4_3} for all
+$N\ge5$ and \lean{small_head_exceptions} at $N=3,4$.
+\end{itemize}
+The module \lean{ZhangOriginal} defines a separate pass which tests the
+two forbidden classical subsequences on the proposed stack. It proves
+agreement on all distinct inputs and expresses maximality using the
+first time by which every ordinary permutation is on a cycle.
+Its theorems \lean{count_even}, \lean{last_rank_bijection} and
+\lean{structure_all_iff} give the two main results and the exact range of
+the structural conjecture, using signed cyclic indices.
+The deletion statement \lean{standardized_prefix_iff} also verifies
+the standardized-prefix criterion, and \lean{standardizes_prefix} verifies that the renumbering preserves all pairwise comparisons.
+
+All seventeen modules compile from an empty module cache using only Lean's
+standard library. The final theorem reports list propositional
+extensionality, classical choice and quotient soundness. The repository script \lean{scripts/verify.py} rebuilds all modules and
+checks the axiom closure of each of the 208 public theorem declarations. The mathematical proofs above require no enumerative
+calculation.
+
+\noindent \href{https://github.com/Ts1ngyun/Project-Prometheus}{Code and reproduction instructions on GitHub}.
+
+\section*{Declaration of generative AI use}
+OpenAI Codex agents performed most or all of the mathematical exploration,
+proof discovery and development, programming, Lean formalization, and
+drafting of the original manuscript. AI agents also carried out
+literature searches, computational checks, internal reviews and revisions.
+The human initiator set research objectives and verification requirements,
+selected the research direction, and organized the multi-agent work. The initiator
+has not signed off on the mathematical proof. All project reviews recorded here
+were conducted by AI agents. External human mathematical review remains outstanding.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
