@@ -1,0 +1,355 @@
+[
+  {
+    "name": "arXiv exact",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22minimally-sorted+permutations%22&sortBy=submittedDate&sortOrder=descending&max_results=12",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "total": "1",
+    "records": [
+      [
+        "The Order of the (123, 132)-Avoiding Stack Sort",
+        "http://arxiv.org/abs/2405.01854v1"
+      ]
+    ]
+  },
+  {
+    "name": "arXiv broad title",
+    "url": "https://export.arxiv.org/api/query?search_query=ti%3A%22avoiding+stack+sort%22&sortBy=submittedDate&sortOrder=descending&max_results=12",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "total": "4",
+    "records": [
+      [
+        "Computational Approach to the $SC_{231}$ Consecutive-Pattern-Avoiding Stack Sort",
+        "http://arxiv.org/abs/2604.18626v1"
+      ],
+      [
+        "Fertility Numbers of Consecutive $S_3$ Pattern-Avoiding Stack-Sorting maps",
+        "http://arxiv.org/abs/2408.05378v2"
+      ],
+      [
+        "The Order of the (123, 132)-Avoiding Stack Sort",
+        "http://arxiv.org/abs/2405.01854v1"
+      ],
+      [
+        "Periodic Points of Consecutive-Pattern-Avoiding Stack-Sorting Maps",
+        "http://arxiv.org/abs/2308.05868v1"
+      ]
+    ]
+  },
+  {
+    "name": "arXiv new stack papers",
+    "url": "https://export.arxiv.org/api/query?search_query=cat%3Amath.CO+AND+%28ti%3A%22stack+sorting%22+OR+ti%3A%22stack-sortable%22+OR+ti%3A%22stack-sorting%22%29+AND+submittedDate%3A%5B202607010000+TO+202611272359%5D&sortBy=submittedDate&sortOrder=descending&max_results=12",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "total": "5",
+    "records": [
+      [
+        "Log-Concavity in Narayana Transforms and Stack-Sorting Fibers",
+        "http://arxiv.org/abs/2611.13479v1"
+      ],
+      [
+        "A Short Proof of Zhang's Conjecture on Stack-Sortable Permutations",
+        "http://arxiv.org/abs/2610.32824v1"
+      ],
+      [
+        "On a conjecture concerning two-stack sortable permutations",
+        "http://arxiv.org/abs/2610.29115v1"
+      ],
+      [
+        "Motzkin Numbers Count 2-Stack-Sortable Permutations Ending in Their Least Entry",
+        "http://arxiv.org/abs/2610.02756v1"
+      ],
+      [
+        "Stack Sorting on Words with Bounded-Repetition",
+        "http://arxiv.org/abs/2609.05681v1"
+      ]
+    ]
+  },
+  {
+    "name": "OpenAlex citing work",
+    "url": "https://api.openalex.org/works?filter=cites%3AW4409744009&per_page=20",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "total": 1,
+    "titles": [
+      "More results on stack-sorting for set partitions"
+    ]
+  },
+  {
+    "name": "Crossref source",
+    "url": "https://api.crossref.org/works/10.54550/ECA2025V5S3R18",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "title": [
+      "The order of the (123, 132)-avoiding stack sort"
+    ],
+    "cited_by": 0
+  },
+  {
+    "name": "Semantic Scholar",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.54550/ECA2025V5S3R18?fields=title%2CcitationCount%2Ccitations.title",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "total": 1,
+    "titles": [
+      "More results on stack-sorting for set partitions"
+    ]
+  },
+  {
+    "name": "zbMATH reference text",
+    "url": "https://api.zbmath.org/v1/document/_search?search_string=rft%3A%22avoiding+stack+sort%22",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)>"
+  },
+  {
+    "name": "MR Lookup",
+    "url": "https://www.ams.org/mrlookup?doi=10.54550%2FECA2025V5S3R18",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "page_title": "MR lookup",
+    "signals": {
+      "bot_challenge": false,
+      "source_title": false,
+      "results": false
+    }
+  },
+  {
+    "name": "Google Scholar",
+    "url": "https://scholar.google.com/scholar?q=%22The+Order+of+the+%28123%2C+132%29-Avoiding+Stack+Sort%22",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "page_title": "Verifying...",
+    "signals": {
+      "bot_challenge": false,
+      "source_title": false,
+      "results": false
+    }
+  },
+  {
+    "name": "MathOverflow exact",
+    "url": "https://api.stackexchange.com/2.3/search/excerpts?site=mathoverflow&q=%22minimally-sorted+permutations%22&pagesize=100",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "count": 0,
+    "has_more": false,
+    "titles": []
+  },
+  {
+    "name": "MathOverflow title",
+    "url": "https://api.stackexchange.com/2.3/search/excerpts?site=mathoverflow&q=%22avoiding+stack+sort%22&pagesize=100",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "count": 0,
+    "has_more": false,
+    "titles": []
+  },
+  {
+    "name": "MathOverflow source author",
+    "url": "https://api.stackexchange.com/2.3/search/excerpts?site=mathoverflow&q=%22Owen+Zhang%22&pagesize=100",
+    "checked_utc": "2026-11-27T05:54:41+00:00",
+    "http": 200,
+    "count": 0,
+    "has_more": false,
+    "titles": []
+  },
+  {
+    "name": "GitHub repositories",
+    "url": "https://api.github.com/search/repositories?q=%22minimally-sorted+permutations%22&per_page=12",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "http": 200,
+    "total": 0,
+    "results": []
+  },
+  {
+    "name": "GitHub issues and pull requests",
+    "url": "https://api.github.com/search/issues?q=%22minimally-sorted+permutations%22&per_page=12",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "http": 200,
+    "total": 2,
+    "results": [
+      "https://github.com/the-omega-institute/trureturing/issues/9318",
+      "https://github.com/the-omega-institute/trureturing/issues/7333"
+    ]
+  },
+  {
+    "name": "GitHub commits",
+    "url": "https://api.github.com/search/commits?q=%22minimally-sorted+permutations%22&per_page=12",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "http": 200,
+    "total": 0,
+    "results": []
+  },
+  {
+    "name": "GitHub code search",
+    "url": "https://api.github.com/search/code?q=%222405.01854%22+language%3ALean&per_page=12",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  {
+    "name": "alphaXiv source",
+    "url": "https://www.alphaxiv.org/abs/2405.01854",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "http": 200,
+    "page_title": "The Order of the (123, 132)-Avoiding Stack Sort | alphaXiv",
+    "signals": {
+      "bot_challenge": false,
+      "source_title": true,
+      "results": false
+    }
+  },
+  {
+    "name": "alphaXiv native AI Track",
+    "url": "https://www.alphaxiv.org/ai",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "alphaXiv native catalogue search",
+    "url": "https://api.alphaxiv.org/papers/v3/search?query=minimally-sorted+permutations",
+    "checked_utc": "2026-11-27T05:54:42+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "Formal Conjectures",
+    "url": "https://codeload.github.com/google-deepmind/formal-conjectures/tar.gz/refs/heads/main",
+    "checked_utc": "2026-11-27T05:54:43+00:00",
+    "http": 200,
+    "files": 2224,
+    "regex": "2405\\.01854|ECA2025V5S3R18|minimally[- ]sorted|avoiding stack sort|Owen Zhang",
+    "matching_paths": [],
+    "digest": "cf73be21b31aea34f26601fa3a2dae62d31fa9f9792cadfbc33dadbd6051ff00"
+  },
+  {
+    "name": "Public AI mathematics catalogue",
+    "url": "https://codeload.github.com/icyklop/ai-math-catalogue/tar.gz/refs/heads/main",
+    "checked_utc": "2026-11-27T05:54:43+00:00",
+    "http": 200,
+    "files": 3,
+    "regex": "2405\\.01854|ECA2025V5S3R18|minimally[- ]sorted|avoiding stack sort|Owen Zhang",
+    "matching_paths": [],
+    "digest": "1e2bfa289cf14d6ab9efc42ae909a808cb5861bb87fa93f9d07947cfd9562cb3"
+  },
+  {
+    "name": "OEIS sequence data",
+    "url": "https://oeis.org/stripped.gz",
+    "checked_utc": "2026-11-27T05:54:43+00:00",
+    "http": 200,
+    "rows": 402003,
+    "windows": {
+      "1,2,2,6,6,24,120,600": [],
+      "1,2,6,120,5280": [],
+      "2,6,24,600,31680": [],
+      "1,1,1,5,44,561": [],
+      "5,44,561,9378": []
+    },
+    "digest": "e2a814f06b59a62a48e6b05bcaaa430974f2fdf5f0ca4bfcadcd9832bea19f73"
+  },
+  {
+    "name": "GitHub code search, authenticated read-only retry",
+    "url": "https://api.github.com/search/code?q=%222405.01854%22+language%3ALean&per_page=15",
+    "checked_utc": "2026-11-27T06:06:54+00:00",
+    "total": 0,
+    "results": []
+  },
+  {
+    "name": "GitHub code search, authenticated read-only retry",
+    "url": "https://api.github.com/search/code?q=%22minimally-sorted+permutations%22+language%3ALean&per_page=15",
+    "checked_utc": "2026-11-27T06:06:55+00:00",
+    "total": 0,
+    "results": []
+  },
+  {
+    "name": "zbMATH reference query, retry with system trust store",
+    "url": "https://api.zbmath.org/v1/document/_search?search_string=rft%3A%22avoiding%20stack%20sort%22",
+    "checked_utc": "2026-11-27T06:06:57+00:00",
+    "records": [
+      [
+        8159840,
+        "Periodic points of consecutive-pattern-avoiding stack-sorting maps"
+      ]
+    ]
+  },
+  {
+    "name": "Matched prior small-order calculation",
+    "url": "https://github.com/the-omega-institute/trureturing/issues/7333#issuecomment-5759660114",
+    "checked_utc": "2026-11-27T06:06:58+00:00",
+    "created": "2026-09-21T11:21:41Z",
+    "last_edited": "2026-09-21T11:21:41Z",
+    "finding": "Orders 2–4 of conjecture 4.3 flagged. Report verifies the large-order shape through order 8 and the recurrence through m=4."
+  },
+  {
+    "name": "Other matched public issue",
+    "url": "https://github.com/the-omega-institute/trureturing/issues/9318",
+    "checked_utc": "2026-11-27T06:06:58+00:00",
+    "finding": "Mi–Xu–Yang Conjecture 5.2 uses a different restricted stack. The phrase appears in the literature-search paragraph."
+  },
+  {
+    "name": "alphaXiv official MCP unauthenticated",
+    "url": "https://api.alphaxiv.org/mcp/v1",
+    "checked_utc": "2026-11-27T06:06:58+00:00",
+    "http": 401,
+    "observation": "Missing Authorization. Official direct corpus search not available in this check.",
+    "documentation": "https://www.alphaxiv.org/docs/mcp"
+  },
+  {
+    "name": "Public primary page checked",
+    "url": "https://mathdb.com/p/362948/enumerative-conjecture-for-minimally-sorted-permutations",
+    "checked_utc": "2026-11-27",
+    "observation": "Read the expanded signed solution, §§1–3, not only the platform status summary."
+  },
+  {
+    "name": "Public primary page checked",
+    "url": "https://www.alphaxiv.org/abs/2405.01854",
+    "checked_utc": "2026-11-27",
+    "observation": "Read the title and abstract on the indexed source record."
+  },
+  {
+    "name": "Public primary page checked",
+    "url": "https://www.alphaxiv.org/?search=minimally-sorted%20permutations",
+    "checked_utc": "2026-11-27",
+    "observation": "Explore returned general feed content. Not counted as an exhaustive platform search."
+  },
+  {
+    "name": "alphaXiv domain search",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "site:alphaxiv.org (\"minimally sorted\" OR \"minimally-sorted\" OR \"half-decreasing\") stack \"permutations\" proof"
+  },
+  {
+    "name": "Conjecture numbers and overlap",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "\"Conjecture 4.4\" \"Conjecture 4.3\" 2405.01854 \"2,3,4\" stack permutations exceptions bijection"
+  },
+  {
+    "name": "Mathematical forum",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "site:mathoverflow.net \"minimally-sorted\" Zhang \"stack\" permutation"
+  },
+  {
+    "name": "Priority near match",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "A Short Proof of Zhang's Conjecture on Stack-Sortable Permutations Maximus Lu"
+  },
+  {
+    "name": "Related formalization",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "minimally-sorted permutations 4.3 4.4 mathlib github Lean Formal Conjectures stack-sorting"
+  },
+  {
+    "name": "Equivalent dynamics",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "\"half-decreasing\" stack sorting \"minimally-sorted\" Zhang bijection quotient prefix recurrence formalization"
+  },
+  {
+    "name": "Structural prior work",
+    "method": "Public web index search",
+    "checked_utc": "2026-11-27",
+    "query": "site:mathdb.com/p/ \"minimally-sorted\" \"structural\" permutations Zhang first entry last three"
+  }
+]

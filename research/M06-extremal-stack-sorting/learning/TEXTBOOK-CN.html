@@ -1,0 +1,462 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>排列如何进入周期 · M06</title><style>@page{size:A4;margin:17mm 19mm 18mm;@bottom-left{content:"Project Prometheus  /  M06";font:9pt Arial;color:#435661}@bottom-right{content:counter(page);font:9pt Arial;color:#435661}}
+*{box-sizing:border-box}html{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:10.3pt;color:#162b32;line-height:1.64}body{margin:0}h1,h2,h3,h4{line-height:1.35;break-after:avoid;color:#123c42}h1{font-size:21pt;border-bottom:2px solid #307777;padding-bottom:4mm;break-before:page}h2{font-size:15pt;margin-top:6mm}h3{font-size:12pt}p{margin:.55em 0;orphans:2;widows:2}li{margin:.2em 0}table{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.45;margin:3mm 0}td,th{border:1px solid #b8cccc;padding:1.2mm;vertical-align:top;overflow-wrap:anywhere}th{background:#e5eeee}thead{display:table-header-group}tr{break-inside:avoid}pre,code{font-family:Menlo,"Noto Sans SC","PingFang SC",monospace;font-size:8.7pt}pre{background:#f1f5f4;border-left:2px solid #579190;padding:2mm;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}code{overflow-wrap:anywhere}a{color:#175d65;text-decoration:none}figure,blockquote{margin:3mm 0;padding:2mm 4mm;border-left:2px solid #679698}.cover{padding-top:48mm;break-after:page}.cover header{font-size:32pt;color:#123c42;font-weight:650;line-height:1.4}.cover p{font-size:13pt}.toc li{margin:1mm 0}.toc{break-after:page}svg,img{max-width:100%;height:auto}details{display:block}details>*{display:block}
+p.source{break-after:avoid} pre{orphans:3;widows:3} .toc li{font-size:10pt}.toc .sub{margin-left:5mm;font-size:9pt}main>section:last-child table{font-size:8.6pt;line-height:1.38}main>section:last-child table td,main>section:last-child table th{padding:.85mm 1.2mm}</style><div class="cover"><header>排列如何进入周期</header><p>从栈操作到 Zhang 猜想的末位秩双射</p><p>本科起点 · 手算、证明与 Lean 4 实践</p><p>M06　｜　公开学习版　｜　2026 年 11 月</p></div><nav class="toc"><h2>目录</h2><ul><li><a href="#roadmap">学习导图与章节入口　3</a></li><li><a href="#foundations">从五张数字卡片读懂受限栈　4</a></li><li><a href="#proof">核心证明分册：从一次压栈到末项双射　11</a></li><li><a href="#proof-factor">第一章　合并高秩后还剩下哪些信息　11</a></li><li><a href="#proof-block">第二章　记录块怎样捕获所有低字母　12</a></li><li><a href="#proof-time">第三章　稳定位置与中点判据　13</a></li><li><a href="#proof-reduce">第四章　把判定问题缩小两个位置　14</a></li><li><a href="#proof-append">第五章　商词末项可以添，也可以删　16</a></li><li><a href="#proof-lift">第六章　由靶词回到排列，建立普通末项双射　16</a></li><li><a href="#03-lean-0">第三分册　用 Lean 重建证明　19</a></li><li><a href="#04-laboratory-0">实验讲习：一条轨道连接四个证明步骤　28</a></li><li><a href="#05-literature-0">读两份证明：什么可以主张为贡献　30</a></li><li><a href="#06-viva-0">学习路线、闭卷检验与学习自测　31</a></li></ul></nav><main><section><h1 id="roadmap">学习导图与章节入口</h1><p>词指一串按顺序写出的符号。先用数字牌执行栈操作，再学习证明它为何覆盖每个输入。图中上层是下一层的先修；右侧是学完该层应能回答的问题。初读者先浏览，完成基础篇后再解释每个箭头。</p><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 680 390" role="img" aria-label="学习依赖链"><defs><marker id="ar" markerwidth="7" markerheight="7" refx="6" refy="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#28616a"></path></marker></defs><rect x="15" y="4" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="28" font-size="17" fill="#103838">排列、标准化、子序列</text><text x="345" y="28" font-size="16">数字牌的相对大小</text><path d="M160 40 v16" fill="none" stroke="#28616a" marker-end="url(#ar)"></path><rect x="15" y="59" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="83" font-size="17" fill="#103838">贪心栈与迭代</text><text x="345" y="83" font-size="16">何时第一次进入周期</text><path d="M160 95 v16" fill="none" stroke="#28616a" marker-end="url(#ar)"></path><rect x="15" y="114" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="138" font-size="17" fill="#103838">高秩投影与记录后缀</text><text x="345" y="138" font-size="16">合并字母后怎样追踪低秩</text><path d="M160 150 v16" fill="none" stroke="#28616a" marker-end="url(#ar)"></path><rect x="15" y="169" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="193" font-size="17" fill="#103838">中点充要条件</text><text x="345" y="193" font-size="16">认出何种输入恰需 2k 轮</text><path d="M160 205 v16" fill="none" stroke="#28616a" marker-end="url(#ar)"></path><rect x="15" y="224" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="248" font-size="17" fill="#103838">活动前缀与递归</text><text x="345" y="248" font-size="16">去掉高首与唯一最小项</text><path d="M160 260 v16" fill="none" stroke="#28616a" marker-end="url(#ar)"></path><rect x="15" y="279" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="303" font-size="17" fill="#103838">强制尾段与添删 H</text><text x="345" y="303" font-size="16">在所有允许长度上同步归纳</text><path d="M160 315 v16" fill="none" stroke="#28616a" marker-end="url(#ar)"></path><rect x="15" y="334" width="305" height="36" rx="6" fill="#e6f1ef" stroke="#648b87"></rect><text x="30" y="358" font-size="17" fill="#103838">普通排列的升秩双射</text><text x="345" y="358" font-size="16">恢复高秩标签，选择末位</text></svg><p>另有两条支线汇入末层。周期靶上的高秩轮换把商词时间转为普通排列瞬态；标准化与乘法原理把可逆构造变为计数。Lean 读者可沿相同路线核对数学语句与代码，节点 K01–K16 的逐项手算和独立证明要求随包列在 learning-nodes.md 中。</p><p>按目录选择路线。快速学习先读数字卡片、一次完整轨道及文献比较；标准路线增加核心证明和实验；进阶自选路线再加 Lean、闭卷题和文献追踪。建议用时与评分要求见本书最后一篇。</p></section><section><h1 id="foundations">从五张数字卡片读懂受限栈</h1>
+<p>取五张卡片，依次写上 3、2、1、4、5。用三块空地放待处理的输入、一摞牌和排成一行的输出。我们要回答两个问题：按同一条规则反复洗牌，哪一轮起牌序开始循环？如果另加一张牌，怎样保留“最晚才进入循环”这个性质？第一问把操作变成动力系统，第二问把计数变成构造。</p>
+<p><strong>学习准备。</strong>第一遍只用纸笔，会比较整数大小、按位置数牌即可。核心分册会用数学归纳法：先验证起点，再假定第 t 步性质成立，构造第 t+1 步的证据。若还不熟悉，可在基础篇后先做实验讲习，再进入核心分册。程序练习用 Python 3 的列表、循环和字典；Lean 从列表与类型讲起。学习路线和闭卷题在末册。</p>
+<h2 id="intro-permutation">一　排列、模式与逻辑</h2>
+<p>用 [N] 表示从 1 到 N 的整数集。把它的每个数各写一次得到一个<strong>排列</strong>（permutation）。S<sub>N</sub> 收集所有这样的排列，大小为 N!，因为第一个位置有 N 种选法，第二个剩 N−1 种，依次相乘。写 w = 32145 表示五个数构成的词。w<sub>2</sub> = 2 表示第二个位置上的值，pos<sub>w</sub>(1) = 3 表示值 1 的位置。若 N ≥ 10，写逗号分隔的序列可避免歧义。</p>
+<p>从若干不同的数中，把最小者改写成 1、次小者改写成 2，直到最大者，保持各数原来所在的位置，叫<strong>标准化</strong>（standardization）。例如 4,9,6 的大小次序是 4 &lt; 6 &lt; 9，故 st(496) = 132。相对次序相同的词称为<strong>序同构</strong>（order-isomorphic）。数列 (10,30,20) 的标准化也是 132。</p>
+<p>在 w 中选递增下标 i &lt; j &lt; ℓ，若 st(w<sub>i</sub>w<sub>j</sub>w<sub>ℓ</sub>) = 132，就说它<strong>包含经典模式</strong> 132（classical pattern）。位置可以跳过。若还要求 j = i+1、ℓ = j+1，就是<strong>连续模式</strong>（consecutive pattern）。没有任何符合条件的选法叫<strong>规避</strong>（avoidance）。例如 (2,4,1,5) 在下标 1、2、4 上有 123。它的两段连续三元组分别是 231 与 213，所以它连续规避 123 和 132。</p>
+<p>读定理时先圈出量词。∀ 表示“每个”，∃ 表示“至少一个”。命题 A ⇒ B 允许用 A 推出 B，B 是 A 的必要条件。若还能证明 B ⇒ A，就有充要条件 A ⇔ B。要否定 ∀w P(w)，只需给出一个满足前提且不满足结论的 w。要证明一个数字是最大值 D，须证明“所有值 ≤ D”并且“至少有一个值 = D”。只做其中一步不能确定最大值。</p>
+<p><strong>双射</strong>（bijection）是每个目标恰有一个来源的映射。把四种甜点和两种饮料各选一种，共有 4×2 种有序对。若每张套餐券都能唯一还原为这样的有序对，且每一对都能做成一张券，就有八张不同的券。后文把“奇长极值排列与新末秩”当作这两个独立选择。大小相等是双射的结论，给出互逆的编取方法才是证明。</p>
+<h3>练习与解答</h3>
+<p><strong>1.1</strong> 在 35142 中找一个 132 的经典出现。取第 1、2、4 位得到 354，三者的秩为 1、3、2。若只滑动三格窗口，便会漏掉这个出现。</p>
+<p><strong>1.2</strong> 写出 st(8,3,6,1)，再给出一个标准化相同的词。排序得到 1 &lt; 3 &lt; 6 &lt; 8，对应各位置的秩是 4、2、3、1。把每个原值加十即可得到 (18,13,16,11)，其标准化仍为 4231。这也说明标准化在任意整数词上没有唯一逆像。</p>
+<p><strong>1.3</strong> 知道 2≤x≤8 且实测某个 x=6，能宣布 6 是最大值吗？目前无法判定。要证明最大值是 6，已有达到 6 的例子，还须证明每个可取值都 ≤6。若另找到 x=8，则已有的上界 8 可以达到，最大值就是 8，原先关于 6 的猜测被推翻。</p>
+<h2 id="intro-stack">二　一次过栈到底做什么</h2>
+<p><strong>栈</strong>（stack）只在同一端操作。把新牌放在顶端叫 push，取下顶牌叫 pop，遵守后进先出（last in, first out）。单独给出这种容器，并未指定何时压栈或弹栈。West 的确定性规则要求栈从顶到底严格递增，能压就优先压。对 2143，它先压 2、1；遇 4 时弹出 1、2，接着压 4、3，收尾时弹出 3、4，故 West(2143) = 1234。Zhang 第 1 页图 1 用的正是这组牌。</p>
+<p>本题的规则 T 允许更宽的栈形。试把下一张 x 放上去，从<strong>顶到底</strong>读整个栈，要求它规避经典 123 和 132。原有栈合法，唯一可能新出现的禁形必以 x 为第一个元素。123 和 132 的共同特征是最前的数最小；之后任意两个比 x 大的旧数，按大小顺序必给出其中一种形状。因此合法压入当且仅当旧栈中严格大于 x 的牌至多一张。若至少有两张，弹出当前栈顶，追加到输出右端，<strong>保留 x 并重试</strong>。即使顶牌本身很小，也只能从顶端取牌。全部输入压过后，依次弹空栈。一轮结束时输出成为下一轮的输入，每轮另起一个空栈。</p>
+<p>例如旧栈顶到底为 (4,1,5)，确实合法。试压 2 后得到 (2,4,1,5)，旧数 4 和 5 都更大，于是必须先弹 4。只看顶端连续三张会误判。相同输入 2143 在本题下四次压入都合法，最后倒序得到 3412；这与上段的 West 算例可分别用纸牌重做。</p>
+<h3>完整操作表：w = 32145</h3>
+<p>“输入”与“栈”两列均写操作<strong>之后</strong>的状态。栈顶在左。∅ 表示空。请用纸遮住最后两列，自己推出每一行。</p>
+<table><thead><tr><th>动作</th><th>剩余输入</th><th>栈（顶→底）</th><th>累计输出</th></tr></thead><tbody>
+<tr><td>开始</td><td>32145</td><td>∅</td><td>∅</td></tr>
+<tr><td>压 3</td><td>2145</td><td>3</td><td>∅</td></tr>
+<tr><td>压 2，只有 3 更大</td><td>145</td><td>23</td><td>∅</td></tr>
+<tr><td>1 受 2、3 阻挡，弹 2</td><td>145</td><td>3</td><td>2</td></tr>
+<tr><td>重试并压 1</td><td>45</td><td>13</td><td>2</td></tr>
+<tr><td>压 4</td><td>5</td><td>413</td><td>2</td></tr>
+<tr><td>压 5</td><td>∅</td><td>5413</td><td>2</td></tr>
+<tr><td>弹 5</td><td>∅</td><td>413</td><td>25</td></tr>
+<tr><td>弹 4</td><td>∅</td><td>13</td><td>254</td></tr>
+<tr><td>弹 1</td><td>∅</td><td>3</td><td>2541</td></tr>
+<tr><td>弹 3</td><td>∅</td><td>∅</td><td>25413</td></tr>
+</tbody></table>
+<p>有两个随手可用的自检。每一张牌恰好压一次、弹一次，所以输出仍是原牌的一个排列。第一张牌 a 在栈底，若它成为唯一剩下的牌，则无论来什么 x，较大者至多一张，因此 a 只能在收尾时最后弹出。于是 T(w) 的末项恒为 w 的首项。</p>
+<h3>练习与解答</h3>
+<p><strong>2.1</strong> 复现 Zhang 第 2 页图 2 的第一轮 T(52431)。压 5、2、4 得栈 425。输入 3 遇两个更大者 4、5，先输出 4，再压 3 得 325。输入 1 先迫使 3 出栈，继而迫使 2 出栈，最后压在 5 上。排空得 15，接在先前 432 后面即 43215。注意第二次阻挡期间输入端始终是 1。</p>
+<p><strong>2.2</strong> 证明每轮都结束。每次拒绝压入就少一张旧栈牌；空栈必可压。因此每个输入经有限步后都会压入，输入耗尽后至多再弹 N 次。所有 N 次压入和 N 次弹出合计恰好 2N 次动作。</p>
+<h2 id="intro-orbit">三　从一次输出到周期轨道</h2>
+<p>写 T⁰(w) = w，T<sup>t+1</sup>(w) = T(T<sup>t</sup>(w))。把各个状态按时间排列叫<strong>轨道</strong>（orbit）。同一个输入每次给出相同输出，而长度 N 只有 N! 个状态，所以观察 N!+1 个状态必有重复。相同状态之后的每个未来状态也相同。若 T<sup>p</sup>(v) = v 对某个正整数 p 成立，v 是<strong>周期点</strong>；最小的这样的 p 是周期。d(w) 是首次遇到周期点的时间，也称入环时间或暂态长度（transient length）。</p>
+<table><thead><tr><th>时间 t</th><th>T<sup>t</sup>(32145)</th><th>低数 2、1 所在位置</th><th>读法</th></tr></thead><tbody>
+<tr><td>0</td><td>32145</td><td>2，3</td><td>起点</td></tr>
+<tr><td>1</td><td>25413</td><td>1，4</td><td>上一张操作表的输出</td></tr>
+<tr><td>2</td><td>45312</td><td>5，4</td><td>2 在右端</td></tr>
+<tr><td>3</td><td>53214</td><td>3，4</td><td>2 还未到第 2 位</td></tr>
+<tr><td>4</td><td>32415</td><td>2，4</td><td>首次入环</td></tr>
+<tr><td>5</td><td>42513</td><td>2，4</td><td>高数从 345 轮转为 453</td></tr>
+<tr><td>6</td><td>52314</td><td>2，4</td><td>高数从 453 轮转为 534</td></tr>
+<tr><td>7</td><td>32415</td><td>2，4</td><td>首次重见旧状态，回到 t=4</td></tr>
+</tbody></table>
+<p>沿表读出 d(32145) = 4，环长 = 7−4 = 3。若只记录“做了 7 轮才发现重复”，便把两个时间合并了。Zhang 定义的 ord<sub>T</sub>(S<sub>N</sub>) 是使所有长度 N 排列都已经入环的最小时间；已入环的排列会一直留在环上，因此它等于 max<sub>w∈S<sub>N</sub></sub> d(w)。称达到这个最大值的那些起点为极值排列，记作 M<sub>N</sub>。在五张牌时定理给出最大值 4，故表中的起点确实属于 M<sub>5</sub>。</p>
+<h3>练习与解答</h3>
+<p><strong>3.1</strong> 对 123 手算至首次重复。依次为 123 → 321 → 213 → 312 → 213。其中 321 遇 1 时先弹 2，随后排空得到 13；所以第二步得到 213。首次重复的 213 位于 t=2 与 t=4，因此 d=2，周期也是 2。这两个数在本例恰好相等。</p>
+<p><strong>3.2</strong> 一开始已在长度三的环上的点，d 是多少？从 t=0 就是周期点，故 d=0。最小正返回时间仍是 3。第一个定义允许 t=0，第二个要求 p&gt;0。</p>
+<h2 id="intro-reading">四　精读 Zhang 和 M06 的命题</h2>
+<p>本节 Zhang 页码及引理编号依预印本，M06 按公开手稿定理编号引用。Zhang 的 <i>The Order of the (123,132)-Avoiding Stack Sort</i> 是 <a href="https://arxiv.org/abs/2405.01854">arXiv:2405.01854v1</a>，首页标注 2024 年 5 月 3 日；M06 的参考文献列的是 2025 年期刊版。M06 的 <i>A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack</i> 是本包手稿。两篇都各有 Theorem 1.1 和 Theorem 1.2，做笔记时请带上作者或稿名。</p>
+<h3>Zhang 第 2–3 页：先刻画终点，再问最晚何时到</h3>
+<p>Zhang 定理 1.1（归功于 Berlow）说周期排列恰好是 <i>half-decreasing</i> 的。把英文里的 “is the identity” 展开，令 k = ⌊(N−1)/2⌋，对每个 1≤i≤k，要求 w<sub>N−2i+1</sub> = i。也就是从倒数第二格起向左每隔一格依次读到 1、2、…、k 这些实际的数字。例如 N=5 时第 4 格是 1、第 2 格是 2。词 43521 的第 4 格和第 2 格分别为 2、3，虽然由右向左递增，数值不合要求。</p>
+<p>Zhang 定理 1.2 给出 ord<sub>T</sub>(S<sub>N</sub>) = 2⌊(N−1)/2⌋。例如 N=5 和 N=6 都等于 4；N=7 和 N=8 都等于 6。第 3 节的证明分上、下界：推论 3.11（第 5 页）给所有排列统一的上界，引理 3.13（第 6 页）用见证排列给出相同下界。定理因此回答“最多多久”，仍容许许多不同的起点同时达到上界。</p>
+<h3>Zhang 第 6–7 页：最慢的起点长什么样、有多少个</h3>
+<p><strong>猜想 4.3</strong> 在“π 属于 M<sub>N</sub>”的前提下列三条要求。设 b=⌊(N+1)/2⌋。首项至少 b。若 N 奇，位置 N−2 为 1，末两项都至少 b；若 N 偶，位置 N−3 为 1，末三项都至少 b。原文第 3 页约定下标按模 N 还原到 1,…,N，故小 N 的这些位置也有意义。比如 N=2 时 −1 与 1 同余。M06 定理 1.2在 N≥5 证明这几项。结合作循环下标的小阶核对，整组条件对全体极值排列成立恰在 N=1 或 N≥5。</p>
+<p>N=1 唯一的牌既是 1 又达到阈值 1，所有下标都指向它。N=2 时 12 ↔ 21，两者都极值，d 都是 0；对 21，偶数条件要求位置 −1 的牌为 1，实际是 2。N=3、4 时阈值都是 2，极值排列均以 1 开头，例如 123、1234，首项不合。它们的 1 所在的位置和尾部条件依然成立。原文第 6 页已提示形状一般只给必要条件。例如 4325167 满足 N=7 的全部形状条件，逐轮求得 d=5，小于 6，不能反推极值。</p>
+<p><strong>猜想 4.4</strong> 单独断言 |M<sub>2m</sub>|=(m+1)|M<sub>2m−1</sub>|，m 是任意正整数。原文用 n 作配对参数，此处改用 m，把实际长度留给 N。原文第 7 页在此句前说明作者做过小阶计算。M06 定理 1.1更细：长 2m 的 v 是极值排列，当且仅当末项 r ≥ m 且删去它所得前缀的标准化是长 2m−1 的极值排列。定理说的是每一个 v，取两侧集合的大小才得到猜想的式子。</p>
+<p>以 m=2 为例，从奇长父排列 u=123 出发。若新末秩 r=2，把旧数中 ≥2 的各加 1 得 134，再接 2，得到 1342。r=3 给 1243，r=4 给 1234。逆向取 1342，直接读出 r=2，删去 2，再标准化 134，唯一还原 123。另一个奇长父排列 132 同样给三项，总计 6。r=m 一定计入，所以选择数是 2m−m+1=m+1。这条计数关系把一奇一偶配成对，单凭它不能从 |M<sub>2m</sub>| 继续推出 |M<sub>2m+1</sub>|。</p>
+<h3>练习与解答</h3>
+<p><strong>4.1</strong> 取 m=3，奇长父排列 32145，选 r=4 构造偶长孩子。旧数 4、5 升为 5、6，其余保留，结果为 321564。删除末项 4，剩下 3,2,1,5,6，标准化回到 32145；首项 ≥3，1 位于 6−3=3，末三项均 ≥3。形状检查与双射的逆向检查是两次不同的核对。</p>
+<p><strong>4.2</strong> 对 4312，删去末项后 st(431)=321，尽管 r=2 达到 m=2，能否推出它极值？从第 3 章的轨道可知 321 经一轮便到周期点 213，d(321)=1&lt;2，故缺了第二个必要条件。实际上 4312 的第 3 格就是 1，已满足长度 4 的周期槽位，故 d(4312)=0。</p>
+<h2 id="intro-quotient">五　压缩词：把要追踪的信息留下来</h2>
+<p>想跟踪槽位时，可暂时分不清 3、4、5。取 k=2，把 1 和 2 原样保留，把其他值逐字改成比所有低数都大的 H，称此映射为 C<sub>2</sub>。于是 C<sub>2</sub>(32145) = H21HH。这个词有相同的字母，可以叫多重集词（multiset word）。一般保留 1,…,k，各仅一次，另有 N−k 个 H。符号 H<sup>b</sup> 指 b 个连续的 H，比如 1H² 就是 1HH。</p>
+<p>压缩后的 T 仍按<strong>张数</strong>判断“至少两个严格更大者”。旧栈为 HH 时，新来 1 会先弹一张 H；两张 H 彼此相等，但各自都比 1 大。新来 H 时，没有任何旧牌比它大。这是普通排列计数规则的延伸。M06 引理 2.1证明 C<sub>k</sub>(T(w)) = T(C<sub>k</sub>(w))。这个等式只要求一整轮的输出相合。例如 543 的压缩若把三者都改成 H，原栈在读 3 时会弹 4，压缩栈可连续压三个 H；两边排空后的输出却都压缩为 HHH。</p>
+<p>把第 3 章的轨道逐行投影，得到 H21HH → 2HH1H → HHH12 → HH21H → H2H1H → H2H1H。t=1 的首项是 k=2，t=4 首次到目标。原排列 t=4 之后仍有三个不同状态，压缩后只剩一个固定点。由于三个 H 位置可以按任意次序填入 3、4、5，每个这样的压缩词对应 3!=6 个原排列。一般地，完全识别普通周期态时选 k=⌊(N−1)/2⌋。若随意只留更少的低数，看到它们就位还不足以认定原排列已入环。</p>
+<p>M06 定理 2.2对 k≥1、N≥2k+1 的压缩词证明：首次到目标的时间恰是上界 2k，当且仅当第 k−1 轮后的首项为 k。称作“中点判据”时，应照字面在 t=k−1 查首项。随后它会在 t=k 成为末项。推论 4.2把这个首项测试转化为较短词的测试，定理 5.1再说明加一个 H 与删末尾 H 互逆。读核心证明分册时可用 H21HH 的每一行对照这些时刻。</p>
+<h3>练习与解答</h3>
+<p><strong>5.1</strong> 取 k=2，给出 H21HH 除 32145 外的一个提升。把三个 H 从左到右填 5、4、3，可得 52143。两者有同一投影，原词不相同。再核对第一轮：T(52143)=24315，压缩为 2HH1H，与 T(H21HH) 相同。</p>
+<p><strong>5.2</strong> 取 N=7、k=3。目标中哪些位置已指定？由 N−2i+1 分别得 6、4、2，放入 1、2、3，故目标为 H3H2H1H。其提升共有 4!=24 种。形状猜想的初态则要求 1 在第 5 格；两个时刻不同。</p>
+<h2 id="intro-enumeration">六　从纸牌到可重复的枚举</h2>
+<p>可以先用六个三位排列做一次小实验，不把已知的最大时间写进算法。对每个起点单独开一本账，首次见到状态时记下时间；再次见到就读之前的时间 d，再用当前时间减去 d 得环长。按这个 d 将起点分组。下表中的每个排列只按它自己的起点分组。</p>
+<table><thead><tr><th>入环时间</th><th>S₃ 中的起点</th><th>如何检查</th></tr></thead><tbody>
+<tr><td>0</td><td>213，312</td><td>213 ↔ 312，自身就在环中</td></tr>
+<tr><td>1</td><td>231，321</td><td>分别一步到 312、213</td></tr>
+<tr><td>2</td><td>123，132</td><td>分别一步到 321、231，再走一步入环</td></tr>
+</tbody></table>
+<p>随书 <code>check_examples.py</code> 用 Python 标准库穷举 N=1 至 7。在研究目录（research/M06-extremal-stack-sorting，内有 lean 和 learning）执行 <code>python3 learning/check_examples.py</code>。输出中的 <code>(4, 6)</code> 是“d=4 的起点有 6 个”，一行中最大的 d 与其频数分别给出最长时间和极值排列数。程序的 <code>step</code> 用列表首项作栈顶，故 <code>pop(0)</code> 弹顶。<code>trajectory</code> 以整个词作字典的键，要保留每个键首次出现的时间。</p>
+<table><thead><tr><th>N</th><th>排列总数 N!</th><th>最大 d</th><th>达到它的个数</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>2</td><td>0</td><td>2</td></tr><tr><td>3</td><td>6</td><td>2</td><td>2</td></tr><tr><td>4</td><td>24</td><td>2</td><td>6</td></tr><tr><td>5</td><td>120</td><td>4</td><td>6</td></tr><tr><td>6</td><td>720</td><td>4</td><td>24</td></tr><tr><td>7</td><td>5040</td><td>6</td><td>120</td></tr></tbody></table>
+<p>实验能发现下标差一、忘了重试同一输入、把首次重复当作首次入环等错误。三项交叉检查分别是每行频数和等于 N!，最大 d 与 2⌊(N−1)/2⌋ 相符，以及相邻配对的最后一列满足 2/1=2、6/2=3、24/6=4。即使全部通过，任意长度的证明仍须给出为何每个输入都满足结论的论证。</p>
+<h3>练习与解答</h3>
+<p><strong>6.1</strong> N=5 的分组频数按 d 从 0 至 4 是 6、6、54、48、6。随机等概率取一个排列，属于 M₅ 的概率是多少？能在两轮内入环的概率又是多少？极值组有 6 项，故为 6/120=1/20。两轮内包括 d=0、1、2 三组，故为 (6+6+54)/120=11/20。</p>
+<p><strong>6.2</strong> 如何用程序检查比计数公式更强的定理 1.1？先用轨道分组独立产生奇、偶两组极值集合 A、B。然后遍历每一个偶长 v，比较“v 属于 B”与“末项 ≥m 且删末项再标准化后属于 A”这两个布尔值。只要值不同就打印 v、末项和标准化前缀。这样能发现误收一项、同时漏掉另一项而总数刚好相同的问题。</p>
+<h2 id="intro-glossary">双语术语与符号速查</h2>
+<p>读表时可以反过来用：遮住后两列，只看同列的中英文术语，独立写出定义与一个容易混淆的例子，再揭开核对。以下的“高”“低”都相对于已经指定的 k。</p>
+<table><thead><tr><th>中文 · English</th><th>定义、公式或例子</th><th>易混之处</th></tr></thead><tbody>
+<tr><td>排列 · permutation</td><td>w∈S₅ 时，1 至 5 各出现一次。</td><td>H21HH 是词，有重复，超出此集合。</td></tr>
+<tr><td>标准化 · standardization / reduction</td><td>st(496)=132；Zhang 写 red。</td><td>保留位置和相对次序，标签会改。</td></tr>
+<tr><td>经典模式 · classical pattern</td><td>任选递增下标；(2,4,1,5) 中的 245 给出 123。</td><td>“从顶到底”规定顺序，允许隔着牌。</td></tr>
+<tr><td>连续模式 · consecutive pattern</td><td>长度三时只能取 i, i+1, i+2。</td><td>相邻性约束的是位置。</td></tr>
+<tr><td>栈 · stack；入栈 / 出栈 · push / pop</td><td>只能从顶端放入或取出。</td><td>遇阻时弹出的是当前顶牌，输入仍待处理。</td></tr>
+<tr><td>确定性 · deterministic；优先压入 · right-greedy</td><td>给定输入和栈，若压入合法就必压。</td><td>不允许任选“合法但先弹出”。</td></tr>
+<tr><td>迭代 · iterate；轨道 · orbit</td><td>T²(w)=T(T(w))。</td><td>一次迭代内有多次 push 和 pop。</td></tr>
+<tr><td>周期点 · periodic point；不动点 · fixed point</td><td>T<sup>p</sup>(v)=v，p&gt;0；若 p=1 即不动点。</td><td>周期轨道可含多个不同排列。</td></tr>
+<tr><td>暂态长度 · transient length</td><td>d(w)=min{t≥0 : T<sup>t</sup>(w) 已入环}。</td><td>计算时取重复状态的首次出现时刻。</td></tr>
+<tr><td>半递减 · half-decreasing</td><td>w<sub>N−2i+1</sub>=i 对 1≤i≤⌊(N−1)/2⌋ 成立。</td><td>槽位要求精确数值。</td></tr>
+<tr><td>极值排列 · extremal / minimally-sorted permutation</td><td>d(w)=max<sub>v∈S<sub>N</sub></sub>d(v)。</td><td>Zhang 的 minimally-sorted 描述进入周期最迟。</td></tr>
+<tr><td>投影 · projection；商词 · quotient word</td><td>C₂(32145)=H21HH。</td><td>高数身份合并，出现次数保留。</td></tr>
+<tr><td>提升 · lift；纤维 · fiber</td><td>一个给定商词的所有原排列构成纤维，大小 (N−k)!。</td><td>每张不同的高牌都要填。</td></tr>
+<tr><td>目标槽位 · target slot</td><td>低数 i 在目标时占第 N−2i+1 格。</td><td>这是终态约束，极值初态有自己的形状。</td></tr>
+<tr><td>从左向右极小元 · left-to-right minimum / record</td><td>比之前所有项都小；在 52143 中有 5、2、1。</td><td>第一个元素也满足该定义。</td></tr>
+<tr><td>载体 · carrier</td><td>在选定的记录后缀中，一个记录后可带一个比它大的字母。</td><td>载体可能也是低数，如块 1,2。</td></tr>
+<tr><td>活动前缀 · active prefix</td><td>前缀 P 后紧接一项小于 P 中所有元素，或 P 就是整词。</td><td>须检查与后继的边界。</td></tr>
+<tr><td>双射 · bijection；逆映射 · inverse</td><td>(u,r) ↦ 升秩后接 r；逆向读末秩、删末并标准化。</td><td>每个目标恰有一个原像。</td></tr>
+</tbody></table>
+<table><thead><tr><th>符号</th><th>读法与取值</th><th>代入一例</th></tr></thead><tbody>
+<tr><td>N，m，k</td><td>长度；奇偶配对的参数；保留的低数个数。</td><td>N=2m=6 时 m=3，通常选 k=⌊(6−1)/2⌋=2。</td></tr>
+<tr><td>[N]，S<sub>N</sub>，|A|</td><td>1…N 的整数集，它的排列集，集合 A 的元素个数。</td><td>|S₅|=5!=120。</td></tr>
+<tr><td>w<sub>j</sub>，pos<sub>w</sub>(i)</td><td>第 j 格的值，值 i 所在的格。</td><td>w=32145 时 w₁=3，pos<sub>w</sub>(3)=1。</td></tr>
+<tr><td>T，T<sup>t</sup>，d，M<sub>N</sub></td><td>过栈一轮，迭代 t 轮，入环时间，最晚入环的起点集。</td><td>Zhang 写 s<sub>123,132</sub>；d(32145)=4，32145∈M₅。</td></tr>
+<tr><td>⌊x⌋，≥，⇔</td><td>向下取整，大于等于，当且仅当。</td><td>⌊5/2⌋=2；末秩 r≥m 允许取 r=m。</td></tr>
+<tr><td>H，C<sub>k</sub>，A<sub>k,N</sub></td><td>统一的高字母，逐字投影，达到暂态上界 2k 的商词集合。</td><td>H21HH∈A<sub>2,5</sub>。</td></tr>
+<tr><td>E(P)，F，h</td><td>E(P) 从 T(P) 删除最后的旧首项；F 遇比新项大的栈顶就弹；h=N−2k+1。</td><td>P=32 时 T(P)=23，E(P)=2；F(32)=32；N=5、k=2 时 h=2。</td></tr>
+<tr><td>L1R，H<sup>h</sup>，ε</td><td>把左词、1 与右词拼接，h 个高字母，空词。</td><td>取 L=2，R=HH，则 L1R=21HH。H⁰=ε。</td></tr>
+</tbody></table>
+</section><section><h1 id="proof">核心证明分册：从一次压栈到末项双射</h1>
+<p>手边只需一支笔。以下用一个大写字母 H 代表任意高秩；同一串里两个 H 占两个位置。字母串的相邻书写表示拼接，空串记作 ε。位置和普通排列的秩均从 1 起算。T 指完整的一趟，包括读完后的清栈。T⁰ 是恒等变换。</p>
+<p>要证明的计数式是 |𝔐<sub>2m</sub>|=(m+1)|𝔐<sub>2m−1</sub>|。这里 d(w) 是从 w 到首次进入周期轨道所需的趟数，𝔐<sub>N</sub> 取所有使 d 最大的 N 阶排列。下面先在重复字母的词上建立“何时到达指定位置”的判据，到第六章才把这个时间认作普通排列的 d。这样，不必用待证的计数式来认定任何例子是极值。</p>
+
+<h2 id="proof-factor">第一章　合并高秩后还剩下哪些信息</h2>
+<h3>1.1　两个禁型等价于一次计数</h3>
+<p><b>直观。</b>从栈顶向下读，新压入的 x 只能充当新出现的三项子序列的第一项。123 与 132 有同一个特点：其第一项最小。</p>
+<p><b>手算。</b>旧栈从顶到底为 4,3，要压 2，会得到 2,4,3，即 132。先弹出 4，重试时旧栈只剩 3，遂压 2。中间步骤的弹出不消耗输入。</p>
+<p><b>推导。</b>假定旧栈合法且各值互异。若其中有两个数大于 x，按它们在栈中的先后挑出 y,z。y&lt;z 给出 123，y&gt;z 给出 132。反之，新禁型不能完全来自合法旧栈，必含新顶 x，因而提供两个在 x 下方且比它大的数。压栈条件等价于“大于 x 的旧项数 ≤1”。空栈合法；弹栈只删除位置，不能产生新子序列。这一论证因而逐步适用于全趟。</p>
+<p><b>Lean 对照。</b><code>ClassicalGuardAudit.lean</code> 中的 <code>legal_push_iff</code> 给出合法压栈的充要条件。<code>ZhangOriginal.lean</code> 的 <code>pass_agrees</code>、<code>run_agrees</code> 把逐次检查原禁型的实现和计数栈在互异输入上的结果接起来。</p>
+
+<h3>1.2　投影引理：CₖT(w)=T(Cₖw)</h3>
+<p>固定 k≥1、N≥2k+1，保留低秩 1,…,k，把每个更大的秩换成 H，所得映射记作 Cₖ。商词上仍按“大于 x 的项数”运行，数的是位置。这个引理陈述的是<b>整趟输出</b>相同。</p>
+<p><b>手算与反例。</b>取 k=1、w=4321。读到 2 时，普通机已经会弹出 3，而商机在读第三个 H 时仍压栈。普通机最后输出 3214，投影为 HH1H；商机在 HHH1 的 1 前连弹两个 H，清栈后也得 HH1H。若要求三个互异秩才算禁型，商机面对 H,H 和待入 1 时会直接放行；这就改了规则。</p>
+<p><b>推导。</b>把输入分割为由低字母隔开的极大连续高段。某段前若有低字母 y，以刚读完 y 时的栈为旧栈，y 在顶。压 y 时，其下最多一个值大于 y。新读的高值 z&gt;y，因此即使弹到 y，其下也最多一个值大于 z，此时一定可以压 z，不会弹 y。于是本段在普通机上提前输出的全是本段高字母。商机直接叠放整段。初始高段的旧栈为空，论证更直接。非空段至少留下最后读入的一项。</p>
+<p>设段长 q，普通机还留有 b 项，已提前输出 q−b 个 H。下一低字母为 x。若旧栈里至少一项大于 x，则只要段中还有一项，阻碍数就至少为二，直到段全部弹尽；两机合计都输出 q 个 H，然后在同一个投影旧栈上重试 x。若旧栈无一项大于 x，则两机都弹至段内仅剩一项，合计输出 q−1 个 H，接着压 x。段空时直接比较旧栈；段处在末尾时清栈把尚余的 H 全部补齐。在每个低字母处理完时，已输出串和当前栈的投影分别一致，按段归纳得证。把同一结论反复用于 Tⁱ(w)，就得到任意趟数的交换式。</p>
+<p><b>Lean 对照。</b><code>HighFactor.lean</code> 中 <code>factor_buffer</code> 保留尚未对齐的高段，<code>high_factor</code> 与 <code>iterate_factor</code> 分别给出一趟和多趟的结论。</p>
+<p><b>练习 1。</b>手算两台机器读 4321 的完整过程，找出它们第一次实际栈高不同的时刻。<b>解析。</b>普通机读完 4,3 时栈为 [3,4]。读 2 先出 3，后压 2，栈为 [2,4]；商机此时栈为 [H,H,H]。普通机读 1 再出 2，清栈发出 1,4；商机读 1 发出 H,H，清栈发出 1,H。栈高先分开再汇合，这正说明为什么引理按高段作归纳。</p>
+
+<h2 id="proof-block">第二章　记录块怎样捕获所有低字母</h2>
+<h3>2.1　记录块公式</h3>
+<p>一个位置比它前面所有字母都小，就叫严格的从左到右最小记录。取一个后缀 r₁u₁…rₛuₛ，每个 rᵢ 是整个词的低记录，uᵢ 为空或为一个比 rᵢ 大的字母，称搭载字母。于是 r₁&gt;…&gt;rₛ。此前的前缀 P 必非空，因为后缀最多占 2k 个位置。设 P 的首字母为 a，从 T(P) 去掉末项得到 E(P)。</p>
+<p><b>直观与例子。</b>最先入栈的 a 永远垫底。取 P=HHHH，后面两块为 [2]、[1,3]，全词 HHHH213。处理 2 时发出三个 H，处理 1 时发出 2，随后清栈发出 3,1,H。因此输出 HHH231H。搭载字母可以是低秩，例如此处的 3。</p>
+<p><b>推导。</b>若只剩底 a，面对任何新 x 都至多有一个较大项，故 a 必留到最后。第一个记录 r₁ 比 P 的每项都小，弹栈直到只剩 a。到这一步为止的输出恰好为 E(P)。压 r₁ 后，如有 u₁，它比 r₁ 大，至多 a 比它大，故可直接压。下个记录比此前所有项小，弹出 u₁（若有）、r₁，然后才轮到自己压栈。对全部块重复，最后清栈另发出 a。因此</p>
+<p class="formula"><b>（甲）</b>　T(P r₁u₁…rₛuₛ) = E(P) u₁r₁ … uₛrₛ a。</p>
+<p><b>Lean 对照。</b><code>RecordSuffix.lean</code> 的 <code>Block</code> 将搭载字母存为可选值，<code>block_transition</code> 是（甲）。</p>
+<h3>2.2　捕获引理</h3>
+<p><b>命题。</b>做完 t 趟后（0≤t≤k），存在上述形式的后缀，包含 1,…,t。称这些字母已被捕获；可能有些是搭载字母，因而还没有到目标位。</p>
+<p><b>例子。</b>H21HH 的第一趟是 2HH1H，后缀 [1,H] 捕获 1；第二趟为 HHH12，后缀 [1,2] 同时捕获 1,2。此时 2 在末位，距它在第二位的目标尚有三格。</p>
+<p><b>推导。</b>t=0 取空后缀。设结论对 t 成立，置 j=t+1。（甲）中的旧记录仍为新词的记录：在新位置以前的 E(P)、旧的较早块以及它自己原有的搭载字母都比它大。在两个相邻旧记录之间至多隔一个字母；若该字母小于其前的记录，它形成新记录（此前的记录已小于所有更早项），否则它可附在该记录之后。尾部 a 比最后旧记录大，可作搭载字母。只须处理最左边界。</p>
+<ol><li>若 j 已在旧后缀，则 E(P) 中各项均大于 j。最前的 u₁ 若存在且 ≤j，就从它开始立新记录；若它 &gt;j，可将它并入前缀。这样所需的低字母无一丢失。</li>
+<li>若 j 在 P 里但 j≠a，P 中除 j 外全比 j 大。j 入栈时弹到只剩 a，压上 j 后，再来比 j 大的数即便弹到 j 也能立刻压入。于是 T(P) 以 j,a 结束。取 E(P) 末项 j 作新后缀首记录，接上（甲）的其余项，并按上段规则归块。</li>
+<li>若 j=a，则 E(P) 中各项都大于 j；从需要的 u₁ 或首个旧记录起重组即可，末项 a=j 也被收进来。若没有旧块，前一情形以 [j,a] 收尾，本情形以 [a] 收尾。归纳完成。</li></ol>
+<p>在 t=k 时，前缀只能由 H 组成，且至少一个 H。再做一趟，首个搭载字母若为低则可立新记录，若为 H 则并入高前缀；其余照上面重组。所以完全捕获可以永久保持。</p>
+<p><b>Lean 对照。</b><code>RecordSuffix.lean</code> 的 <code>Captured</code> 用前缀中不再出现规定范围的小秩来表达捕获；<code>capture_step</code>、<code>capture_from_start</code>、<code>full_pass</code> 分别是归纳步、从初始词出发、完全捕获的保持性。</p>
+<p><b>先画分界线。</b>在 HH2H1 中，假设只需证明已经捕获 1。选出只含一个块的后缀，画出它左边的 P，标记底 a 和下一步要捕获的 j=2。独立算 E(P)，在输出中另画一条线，使新后缀覆盖 1、2。逐个解释新后缀里哪些位置是记录。</p>
+<p><b>核对。</b>旧分界为 HH2H | [1]。底 a=H，j=2 在 P 内且不在首位。处理 P 时第二个 H 被 2 迫出；最后清栈读 H、2、H，所以 T(P)=HH2H，E(P)=HH2。由（甲）得到 HH2·1·H。把分界移到 2 前，得到 HH | [2][1,H]。2 左边全为 H，1 比左侧每项都小，两者都成为记录。这个具体选择正对应归纳中“j 在 P 中且 j≠a”的分支。</p>
+<p><b>练习 2。</b>在 HHH12 上，取 P=HHH 和块 [1,2]。用（甲）求下一词，判断 2 的记录身份。<b>解析。</b>E(P)=HH，接上搭载字母 2、原记录 1、底 H，得 HH21H。现在 2 左边只有 H，成为记录，后缀可拆成 [2]、[1,H]。它从第五位移到第三位，而 1 留在第四位。</p>
+
+<h2 id="proof-time">第三章　稳定位置与中点判据</h2>
+<h3>3.1　移动界与稳定引理</h3>
+<p><b>命题。</b>把低字母 j 的目标定在第 N−2j+1 位，即其右侧有 2j−1 项。从完全捕获时起，再用至多 j 趟，1,…,j 都会固定在各自的槽位。若完全捕获时末字母是 H，只需至多 j−1 趟。</p>
+<p><b>直观与例子。</b>完全捕获时 P=Hᵖ（p≥1），（甲）把这段缩短一格，每个块内部交换搭载字母与记录，在词尾补 H。旧记录有搭载字母就不动，没有就左移一格；旧搭载字母左移两格。这是逐个位置计数的结果。HHH12 → HH21H → H2H1H 中，记录 1 不动，2 先以搭载身份左移两格，再以单独记录身份左移一格。</p>
+<p><b>推导一：下一槽何时就位。</b>若 1,…,j−1 已占槽，右端可写作 (j−1)c<sub>j−1</sub>…1c₁。每个 cᵢ 都大于 i，因为比 i 小的项全有指定槽。在这段之前留下的前缀记作 U。若 j∈U，则 j 为 U 的最小值且首项为 H（完全捕获保证全词首项为 H）。所以 E(U)=Qj。对固定尾段用（甲），结果先写 Qj，再对 i=j−1,…,1 依次写 cᵢ、i，最后写 H（j=1 时直接为 Q1H）。数 j 的右边正有 2j−1 项，各较小项仍占原槽。若 j 已在槽中，自然在 U，下一趟仍如此，故已同时就位的 1,…,j 永远就位。对于 j=1，直接在全词应用同样的最小项论证。</p>
+<p><b>推导二：为什么 j 会在 U。</b>按 j 归纳。第 j−1 趟后，较小的槽均已固定。若 j 是记录，必在所有小于它的项之前，不能藏入固定尾段。若 j 此时仍非记录，由于旧记录永久为记录，它此前每趟都作为搭载字母左移两格，现位置 ≤N−2(j−1)，这恰是 U 的最末位置。两种情形都能应用上段，再一趟即成。若起初末项为 H，则完全捕获后缀的最后记录一定是 1（1 不可能搭载在更小字母后），末对为 1H。因此 1 原已就位，其余低秩初始位置 ≤N−2。对 j≥2 改在第 j−2 趟检查；一个一直没有成为记录的 j 此时位置 ≤N−2−2(j−2)=N−2j+2，仍在 U。再一趟即得改进界。</p>
+<p><b>Lean 对照。</b><code>RecordMotion.lean</code> 的 <code>motion</code> 用右侧项数表述位移；<code>TargetPositions.lean</code> 的 <code>place_next</code>、<code>settle_step</code> 给出下一槽；<code>MidpointTime.lean</code> 的 <code>full_convergence</code> 组合一般界和末项为高的改进。</p>
+
+<h3>3.2　中点定理与首次到达</h3>
+<p><b>命题。</b>槽全部被各自低字母占据时，商词由槽唯一决定，称为靶词。最迟 2k 趟到达靶词；首次恰在 2k 趟，当且仅当 T<sup>k−1</sup>(w) 的首字母为 k。</p>
+<p><b>例子。</b>下面的 N=7、k=3 给出每个时刻。读中点时看 t=2 的首项。t=3 时虽然所有低秩都已捕获，3 仍在最右端。</p>
+<table><thead><tr><th>t</th><th>Tᵗ(w)</th><th>读什么</th></tr></thead><tbody>
+<tr><td>0</td><td>HH321HH</td><td>三个槽在第 2、4、6 位</td></tr><tr><td>1</td><td>H32HH1H</td><td>尾部含 1</td></tr><tr><td>2</td><td>3HH2H1H</td><td>首项为 3</td></tr><tr><td>3</td><td>HHH2H13</td><td>2 与 1 是记录，3 搭载在 1 后</td></tr><tr><td>4</td><td>HHH231H</td><td>3 在第 5 位</td></tr><tr><td>5</td><td>HH32H1H</td><td>3 在第 3 位</td></tr><tr><td>6</td><td>H3H2H1H</td><td>全部就位</td></tr></tbody></table>
+<p><b>推导。</b>捕获引理保证前 k 趟完全捕获，稳定引理再给 k 趟，故上界 2k。第 k−1 趟时，1,…,k−1 全在某个可取后缀，而这个后缀之前有非空前缀，所以首项只能为 H 或 k。首项是 H 时，下一趟末项必为 H；在完全捕获后用 j=k 的改进界，最迟 2k−1 到达。首项是 k 时，第 k 趟结束时 k 在末位，其目标离末端 2k−1 格；接下来 k−1 趟最多左移 2k−2 格，故第 2k−1 趟尚未到达。靶词一经到达就恒定，排除了更早到达后又离开的可能。这与上界合起来即得首次恰在 2k。k=1 时中点是初始状态，论证仍然适用。</p>
+<p><b>Lean 对照。</b><code>ExtremalTime.lean</code> 的 <code>midpoint_alternatives</code>、<code>settled_forever</code>、<code>max_iff_midpoint</code> 分别对应首项二选一、永久稳定、首次时间的充要条件。</p>
+<p><b>练习 3。</b>H12HH 也有首字母 H。是否与 H21HH 一样要四趟？<b>解析。</b>k=2 要读 T¹ 的首字母。H12HH → HH21H → H2H1H，两趟便到靶。H21HH → 2HH1H，首项为 2，故整条轨道需要四趟。只检查初始首项，无法判定 k=2 的极值性。</p>
+
+<h2 id="proof-reduce">第四章　把判定问题缩小两个位置</h2>
+<h3>4.1　活动前缀与高首项引理</h3>
+<p>若前缀 P 是全词，或其后紧跟一个比 P 所有项都小的字母，称 P 为活动前缀。后一情形的边界字母会弹到只剩底，故整趟输出一定以 E(P) 开始；全词情形也成立。</p>
+<p><b>直观与例子。</b>想让中点首项留作 k，不能过早删光活动前缀里的低项。以上表为例，依次取活动前缀 HH321HH、H32HH、3HH。每步都删了一个首 H 和一个当时最小低项，其余字母虽重排，却构成下一活动前缀。</p>
+<p><b>推导。</b>从全词起，设当前活动前缀有低项，首项 a，最小项 b。分下列情况剪去一些项，保留下一词的活动前缀。</p>
+<ol><li>若 a≠b，最小项论证给 T(P)=Qba，于是输出从 Qb 开始；b 比 Q 的所有项小，可取 Q。删去 a,b。a 为低时删两个低，a 为高时各删一个。</li><li>若 a=b 且另有低项，写 P=aR。底 a 不会大于 R 中任何项，在其上运行相当于 R 单独运行，故 T(P)=T(R)a。令 b′ 为 R 的最小项。若 b′ 是 R 首项，则 T(R) 以 b′ 结尾；否则以 b′,R₁ 结尾。取 T(R) 中 b′ 之前的部分。边界 b′ 足够小，至少删了 a,b′ 两个低，最多损失一个高。</li><li>若 a=b 且是唯一低，E(P) 就是 P 的全部高项构成的前缀，直接保留。空前缀在下述应用中被正的高项数排除。</li></ol>
+<p>故每趟至少删一个低、至多删一个高；出现低首项时，若还有两个以上低项，便额外删掉一个低。若在 k−1 趟前出现低首项，那么至迟在第 k−1 趟低项已用尽（若它本是唯一低，下一步即用尽）。设用尽时刻为 u，此时至少 N−k−u 个高还在词首。若一词开头有 p≥1 个 H，下趟至少以 p−1 个 H 开头：下一个低必须先弹出 p−1 项；若没有低，整段全高保持。迭代至 k−1 时，词首至少还有 N−k−u−(k−1−u)=N−2k+1 个 H，与中点首项 k 冲突。故极值输入在时刻 0,…,k−2 的活动前缀都从 H 开始，每次只删首 H 和最小低项。</p>
+<p><b>Lean 对照。</b><code>PrefixPruning.lean</code> 中 <code>keep_highs</code>、<code>prune</code>、<code>too_few_lows</code> 和 <code>must_high_anchor</code> 将高前缀余量与剪枝分开证明。</p>
+<h3>4.2　单阻碍栈 F 与递归充要条件</h3>
+<p>F 遇到 x 时，只要栈顶大于 x 就弹出，随后压入 x。如此栈从底向顶弱递增。若 b 是唯一最小项，则 F(LbR)=F(L)F(R)b：b 清空左栈，再为 R 垫底，最后才弹出。全高串在 F 下不变。对于以 H 开头的 T，该底已给每个新低贡献一个阻碍，底以上只允许零个比新低更大的项。底上的栈正按 F 运作，遇 H 两机都直接压。因此</p>
+<p class="formula"><b>（乙）</b>　T(H L 1 R) = F(L) F(R) 1 H。</p>
+<p><b>命题与例子。</b>记 𝒜<sub>k,N</sub> 为首次在 2k 趟到靶的商词。仅有一个低项时，𝒜 只有 1H<sup>N−1</sup>。若 k≥2，父词属于 𝒜 当且仅当它有形状 HL1R，且把 F(L)F(R) 的低项各减一之后，属于 𝒜<sub>k−1,N−2</sub>。例如 HH321HH 中 L=H32，R=HH，F(L)=H32；孩子为 H32HH，改名后是 H21HH。下一代为 1HH，达到基础情形。</p>
+<p><b>推导。</b>k=1 直接读中点。k≥2 时必要的初始 H 来自 4.1。用（乙）做父词第一趟，得到 P1H，P=F(L)F(R)。另取孩子从 P 单独起步，暂不改名以方便比较。P 在两边都活动。共同活动前缀若以 H 起且最小低为 b，则 E(P)=Qb，两边下一词都以 Qb 开头，而且 Q 又活动。经过 i 步剪枝，低项少 i 个，高项也少 i 个；到只余一个低项时，前缀仍非空，可以比较首项。</p>
+<p>向下：极值父词的高首项一直由 4.1 保证，逐次同步前缀，直到父词第 k−1 趟、孩子第 k−2 趟的首项同为 k；孩子改名便为 k−1，满足孩子的中点判据。向上：若孩子极值，4.1 在孩子那一边保证连续的高首项，同步前缀就把最后的 k 传回父词，使父词满足自身中点判据。k=2 时 P 的首项正是两边要读的项，毋须额外剪枝。减一维持所有比较，且 N−2≥2(k−1)+1，故每次确实进入同一类较小问题。</p>
+<p><b>Lean 对照。</b><code>StackMachine.lean</code> 的 <code>actual_one_west</code> 连接实际一阻碍规则与最小笛卡尔树的后序遍历（左、右、根），<code>actual_west_reduction</code> 对应（乙）。<code>PrefixPruning.lean</code> 的 <code>actual_midpoint_iff</code> 把中点判据与 <code>Extreme</code> 递归谓词联系起来。Lean 使用连续低秩的起点参数向上加一，相当于保留旧名；正文把孩子重新编号从 1 开始。</p>
+<p><b>同步练习。</b>从 HH321HH 做父词第一趟。把输出末尾的 1H 暂时盖住，把剩余前缀另抄作短词，保留旧秩。各做一趟，分别圈出下一活动前缀、紧邻的小字母和两边各自的时刻。</p>
+<p><b>核对。</b>父词 t=1 是 H32HH | 1H；短词 s=0 是整个 H32HH。共同前缀 P=H32HH 的底是 H，最小低项是 2。算得 T(P)=3HH2H，故 E(P)=3HH2。父词 t=2 是 3HH | 2H1H，短词 s=1 是 3HH | 2H。边界的 2 小于圈内每一项，故 3HH 在两边都活动。父词在 t=2 读到 3；短词在 s=1 也读到 3，减秩后是 2。这里用 F 缩短商词，长度从 7 变为 5；第六章的普通排列末秩构造则增添一个位置。做题时在每个词旁写下长度与低秩数。</p>
+<p><b>练习 4。</b>证明每个允许的 k,N 确有一词恰需 2k 趟。<b>解析。</b>取 W=H<sup>k−1</sup>k(k−1)…1H<sup>N−2k+1</sup>。k=1 是基础极值词。其余情形剥去首 H 和 1，左串为 H<sup>k−2</sup>k…2。F 不改变此串：第一个下降的低项弹出所有较大高项，其后的每个低项弹出前一项，末项 2 清栈时输出；全高的右串也不变。孩子减一后是同形的较小 W。归纳与充要条件给极值。这个构造使“统一上界”真正成为“达到的最大值”。见 <code>MaximalWitness.lean</code> 的 <code>staircase</code>、<code>exact_worst_time</code>。</p>
+
+<h2 id="proof-append">第五章　商词末项可以添，也可以删</h2>
+<h3>5.1　强制后缀与商词双射</h3>
+<p><b>命题。</b>令 h=N−2k+1。每个极值商词以 1Hʰ 结尾；k≥2 时还以 H 开头。映射 w↦wH 是 𝒜<sub>k,N</sub> 到 𝒜<sub>k,N+1</sub> 的双射。</p>
+<p><b>直观与例子。</b>若 F 的输入含有低项，它的输出必以最小低项结尾。因而孩子末尾的一串 H 能告诉我们父词中 1 右边原来有哪些字母。H21HH 的孩子（保留旧名）为 2HH；把父词改为 H21HHH，孩子相应变为 2HHH。删除也能沿同一路径走回来。</p>
+<p><b>推导。</b>对 k 作归纳，每层同时处理一切 N≥2k+1。k=1 时只有 1H<sup>N−1</sup>，全部断言直接成立。k≥2 时写极值父词为 HL1R。其孩子参数为 (k−1,N−2)，故 (N−2)−2(k−1)+1=h。归纳假设说，孩子保留旧名时以 2Hʰ 结尾。若 R 含低项，F(R) 末项为低，孩子不可能以 H 结尾；若 R 为空，所有剩余低项都在 L，F(L) 最后是 2，同样矛盾。于是 R 是非空全高串，2 在 L，F(L) 以 2 结束。孩子尾部从最后的 2 开始恰为 2Hʰ，所以 R 恰为 Hʰ。这也给出了父词尾部的精确长度。</p>
+<ol><li><b>添一个 H。</b>给定短极值父词 HL1Hʰ，已知孩子 C=F(L)Hʰ 极值。长父词 HL1H<sup>h+1</sup> 的孩子为 CH，依归纳假设仍极值，用第四章的充分性得到长父词极值。</li><li><b>删一个 H。</b>从任意长极值父词出发，刚证的形状保证它为 HL1H<sup>h+1</sup>。长孩子 F(L)H<sup>h+1</sup> 极值；归纳假设的删除方向使短孩子 F(L)Hʰ 极值。因此短父词 HL1Hʰ 极值。删掉唯一的最末位置，再添回 H，恢复原词；反过来也逐位置恢复。所以既没有遗漏，也没有重数。</li></ol>
+<p><b>Lean 对照。</b><code>ExtremalStack.lean</code> 的 <code>right_input</code> 恢复 R，<code>extreme_suffix</code> 得到后缀，<code>append_high</code> 与 <code>delete_high</code> 证两个方向；<code>MaximalBijection.lean</code> 的 <code>maximal_append_iff</code> 将语法结论转回机器时间。</p>
+<p><b>练习 5。</b>比较 H23H1HH 与 H32H1HH。两者 k=3、N=7，首尾都符合强制条件，哪个极值？<b>解析。</b>第一词的 L=23H，三个字母可依次压入 F，倒序清栈得 H32。接上 R=HH，孩子改名后为 H21HH，它的孩子是基础极值词 1HH，故原词极值。第二词的 L=32H，读 2 时先弹 3，最后清栈发出 H,2，所以 F(L)=3H2。孩子改名为 2H1HH，首项是低秩 2，违反 k=2 时的必要条件，故父词也不是极值。强制首尾能筛掉候选，但留下的仍需判定。</p>
+
+<h2 id="proof-lift">第六章　由靶词回到排列，建立普通末项双射</h2>
+<h3>6.1　普通周期点与商词靶点相对应</h3>
+<p><b>命题。</b>对 N≥3，取 k=⌊(N−1)/2⌋。普通排列的 d(w) 等于商词 Cₖw 首次到靶的趟数。选择这个 k 至关重要，它使所有槽之前只剩一项或两项。</p>
+<p><b>例子。</b>N=5 时，靶词 H2H1H 可提升为 32415。普通机依次给出 32415 → 42513 → 52314 → 32415。低秩位置不动，高秩读出次序依次为 (3,4,5)、(4,5,3)、(5,3,4)。这说明初次入周期可能早于初次看到一个重复状态。</p>
+<p><b>推导。</b>靶词的普通提升可写为 P k cₖ … 1 c₁，P 和每个 cᵢ 均为高秩位置，|P|=N−2k∈{1,2}。低项严格递减，故（甲）对普通互异字母也成立。若 P=a，则 E(P)=ε；若 P=ab，则 T(P)=ba、E(P)=b。写 P=aS，施行（甲）所得普通输出以 S 开头，对 i=k,…,1 依次写 cᵢ、i，最后写 a。低项各在原位，高项阅读顺序从 a,S,cₖ,…,c₁ 变为 S,cₖ,…,c₁,a。转 N−k 次就得到原排列，所以每个靶词提升都周期。</p>
+<p>反向，设普通排列 w 在 p&gt;0 趟后返回自身。它的商词必在有限时间到靶且永远留靶；取 lp 大于等于到达时间，由交换式 CₖT<sup>lp</sup>(w)=Cₖw 可知 Cₖw 已在靶上。此论证应用于每个 Tᵗ(w)，得两个首次时间相同。任意商词都能用 k+1,…,N 的一种排列填充其高位置，恰有 (N−k)! 种填法。第四章的见证也可提升，因此普通排列的最大 d 正是 2k。</p>
+<p><b>Lean 对照。</b><code>PeriodicTargets.lean</code> 的 <code>mark_formula</code> 追踪高项顺序，<code>target_iff_periodic</code> 证明周期等价；<code>ZhangOriginal.lean</code> 的 <code>minimally_sorted_iff</code> 连接原禁型机的极值定义与首次到周期的表述。</p>
+<h3>6.2　普通排列的末项双射</h3>
+<p><b>命题。</b>设 m≥1。映射的定义域是 𝔐<sub>2m−1</sub> × {m,…,2m}，值域是 𝔐<sub>2m</sub>。对每一对 (u,r)，将 u 中每个 x≥r 改为 x+1，余者保持，再把 r 接在末尾。所得排列记为 B(u,r)。</p>
+<p><b>手算。</b>m=2，u=123。选择 r=2 时，前缀 123 变成 134，末尾补 2 得 1342。r=3,4 分别给 1243、1234。从 1342 还原时，末项给出 r=2，前缀 134 的三个相对秩为 123。</p>
+<p><b>正向推导。</b>m≥2 时，奇长 2m−1 与偶长 2m 的 k 都是 m−1。因为 r≥m，低秩一个也未改动，前缀每个高秩仍高，新末项也高。升秩好比在整数区间打开唯一的空位 r，所以新词无重复、无缺项。商词正是旧商词后添一个 H，第五章的正向结论以及 6.1 得 B(u,r) 偶长极值。</p>
+<p><b>反向推导。</b>给任意偶长极值排列 v。商词极值，末项为 H，故 r=v<sub>2m</sub>≥m。删 r 后，前缀恰含 {1,…,2m} 去掉 r 的所有数。将每个 y&gt;r 降为 y−1，其他 y 保持：这是该集合到 {1,…,2m−1} 的递增双射，所得 u 就是标准化前缀。所有低秩仍保持，故 Cₖu 是 Cₖv 删去末 H，第五章的反向结论与 6.1 说明 u 极值。</p>
+<p><b>互逆与计数。</b>从 B(u,r) 删除时，末位直接读出 r；原 x&lt;r 先后不变，原 x≥r 先加一后减一，逐项恢复 u。从 v 先删再添时，原前缀中 y&lt;r 的保持，y&gt;r 的先减一后加一，末位 r 也复原。这既证明每个 v 有原像，也证明有且只有一个。区间 {m,…,2m} 有 2m−m+1=m+1 个选择，从而 |𝔐<sub>2m</sub>|=(m+1)|𝔐<sub>2m−1</sub>|。m=1 时单项 1 固定，12 与 21 互换，全部极值时间为零；以 r=1,2 从 1 得到 21,12，双射仍成立。</p>
+<p><b>Lean 对照。</b><code>OrdinaryBijection.lean</code> 的 <code>bump</code>、<code>lowerAt</code>、<code>insertLast</code> 分别编码打开空位、合上空位、接末项。<code>ZhangOriginal.lean</code> 的 <code>standardizes_prefix</code> 验证降秩保持两两比较，<code>standardized_prefix_iff</code> 是删除判据，<code>last_rank_bijection</code> 连同唯一性陈述双射，<code>count_even</code> 给基数等式。Lean 秩 v 从零起算，源码中的 m≤v+1 正是正文的 r≥m。</p>
+<h3>6.3　结构条件的适用长度</h3>
+<p><b>直观与例子。</b>当 N≥5，k≥2，首字母必高。若 N=5，商词极值只能为 H21HH；例如填成 32145 时，第一项为 3，1 位于第三位，末两项皆 ≥3。</p>
+<p><b>推导。</b>高的门槛 k+1=⌊(N+1)/2⌋。奇长 N=2k+1 时 h=2，尾部 1HH 指出 1 在 N−2 位；偶长 N=2k+2 时 h=3，尾部 1HHH 指出 1 在 N−3 位。N=3,4 只有一个低项，极值商词分别为 1HH、1HHH，因此首项 1 小于门槛 2，其余关于末尾的条件成立。N=2 时要照原说法按循环下标读，v<sub>−1</sub>=v₁；21 极值却有 v₁=2，违背 v<sub>N−3</sub>=1。N=1 时所有下标读到唯一的 1，而门槛也是 1。因而在正长度上，结构断言对全部极值词成立的长度恰为 N=1 或 N≥5。</p>
+<p><b>Lean 对照。</b><code>ZhangStructure.lean</code> 的 <code>zhang_conjecture_4_3</code> 对应大长度，<code>ZhangOriginal.lean</code> 的 <code>wrapped_two_counterexample</code>、<code>structure_all_iff</code> 以循环下标补齐小长度。</p>
+<p><b>练习 6。</b>从 32145 出发，列出全部六阶子排列；再解释为什么 321456 若删错一端会破坏反演。<b>解析。</b>m=3，可选 r=3,4,5,6。逐个打开空位得 421563、321564、321465、321456。由第五章知它们都极值，末项彼此不同。删 321456 的末项 6 得 32145；若删其首项 3，剩 21456，标准化为 21345，首项 2 低于五阶极值的门槛 3。唯一父排列由<b>末</b>秩与<b>前</b>缀决定。</p>
+<p><b>复查题。</b>有人由每个商词有 (N−k)! 个提升就宣布奇偶比为 m+1，少证了哪一步？<b>解析。</b>必须证明两个长度的极值商词数相等，且这些商词的提升恰好都是普通极值排列。前者来自第五章的双向添删；后者来自投影、周期点等价及最大值可达。补齐后，偶长高项有 m+1 个，奇长有 m 个，两个提升数之比 (m+1)!/m!=m+1。这给计数式的第二种核对，却不会单靠阶乘告诉我们应从普通排列的哪一端恢复父词。</p>
+</section><section><h1 id="03-lean-0">第三分册　用 Lean 重建证明</h1>
+<p>本册从“怎样读一行 Lean”走到“怎样把一个新引理接进研究证明”。准备一张纸，将它分为两栏，左栏写当前可用的假设，右栏写仍须证明的命题。在 Lean 的目标面板里，符号 ⊢ 就是这两栏的分界。每完成一个练习，都应当能说明哪些假设被消耗，哪一步把数学内容交给了已证明的定理。</p>
+<p>随书的 LeanWorkshop.lean 导入冻结的研究代码。所有带 Workshop 名字的新证明都在该文件中。标有其他源文件名的摘录保留原标识符。以下的字母 H 对应 high，论文数值 a 对应 low (a−1)。默认对自然数使用截断减法和向下取整除法。</p>
+<h2 id="03-lean-1">一　先让一个词走过机器</h2>
+<h3>数据怎样变成 Lean 的项</h3>
+<p>Nat 是自然数的类型。low 是一个接受自然数并返回 Letter 的构造器，high 则直接是 Letter。可以把它们想成两种互斥的造字方式。low 2 与 high 永远不同。Word 是 List Letter 的缩写，故 [] 是空词，x :: xs 把一个字母接到表头，u ++ v 连接两个列表。一个 Word 类型的变量本身没有长度限制，也没有“每个秩只出现一次”的承诺。</p>
+<p class="source" style="break-after:avoid"><small>ExtremalStack.lean · 第 11–17 行</small></p><pre><code>inductive Letter where
+  | low (rank : Nat)
+  | high
+deriving DecidableEq, Repr
+open Letter
+abbrev Word := List Letter
+def highs (n : Nat) : Word := List.replicate n high</code></pre>
+<p>在文件中，冒号左边给名字，右边给预期类型，:= 后面给定义体。Word → Word 表示把一个词送到另一个词的函数类型。函数调用靠空格，f x y 按 (f x) y 结合，故 pass (run 2 w) 需要括号。#check 询问表达式的类型，#eval 用可执行定义求一个具体值，example 则要求一个证明。阅读等式时，= 两边的表达式须有同一类型。</p>
+<p class="source" style="break-after:avoid"><small>LeanWorkshop.lean · 第 6–14 行</small></p><pre><code>def sample : Word := [low 2, low 1, low 0]
+
+#check @List.Perm
+#check @legal_push_iff
+#check @last_rank_bijection
+#eval pass sample
+#eval run 2 sample
+#eval countAbove (low 0) [high, high]
+#eval valueAt [low 1,low 0] (-1)</code></pre>
+<p>sample 是纸面排列 321。初始栈空，依次读 3 与 2 都能直接压栈，栈顶至底成为 2,3。读 1 时会造出 123，先弹 2，剩下 3，然后压 1。输入用尽后从栈顶依次弹出 1,3。整趟得到 213，对应 Lean 输出 [low 1, low 0, low 2]。再走一趟得 312。#eval run 2 sample 的第一个参数表示趟数，不表示栈的容量。</p>
+<h3>比较的方向要从定义读</h3>
+<p class="source" style="break-after:avoid"><small>StackMachine.lean · 第 7–8 行</small></p><pre><code>def Above (x y : Letter) : Bool := !(atMost y x)
+def countAbove (x : Letter) (s : Word) : Nat := (s.filter (Above x)).length</code></pre>
+<p>atMost 是“第一个参数小于等于第二个”。Above x y 的布尔值为真当且仅当 y 大于 x。因此 countAbove x s 数的是旧栈里比拟压入的 x 大的条目。函数 filter 接受返回 Bool 的谓词，length 返回 Nat。若用相反方向理解 Above，就会错判大多数压栈步骤。处理同值时 !true 为 false，两个 high 之间没有严格大小。</p>
+<p class="source" style="break-after:avoid"><small>StackMachine.lean · 第 12–18 行</small></p><pre><code>def trimAt (cap : Nat) (x : Letter) : Word → Word × Word
+  | [] =&gt; ([], [])
+  | b :: s =&gt;
+    if cap ≤ countAbove x (b::s) then
+      let (out, rest) := trimAt cap x s
+      (b::out, rest)
+    else ([],b::s)</code></pre>
+<p>返回类型 Word × Word 是有序对。第一分量收集本次已经弹出的字母，第二分量保存尚在栈中的后缀。递归调用 trimAt cap x s 的输入 s 比 b::s 少一项，这是递归可以终止的理由。在 process 中，下一次递归改为消耗一个待处理的字母；最后把累计输出与剩余栈直接连接，因为栈表头已经是下一次应弹出的字母。</p>
+<h3>练习与解答</h3>
+<p><strong>练习 1　纸面词 213 的第一趟输出为什么是 312？把输入和三次压栈后栈顶至底的内容都写成零基列表。</strong></p>
+<p>解　输入是 [low 1,low 0,low 2]。压入后依次得到 [low 1]、[low 0,low 1]、[low 2,low 0,low 1]。最后一步候选字母最大，旧栈中比它大的条目为零，过程没有提前弹出。清栈后得到 [low 2,low 0,low 1]。这正是上面第二个 #eval 的结果。</p>
+<p><strong>练习 2　[high,high] 是不是 Word？是长度二的 Ordinary 排列吗？给出理由。</strong></p>
+<p>解　它有类型 List Letter，故是 Word。Ordinary 2 w 定义为 w.Perm (descent 2)，右端基准词为 [low 1,low 0]。Perm 保持每种元素的出现次数，因而两个 high 的词无法给出该证明。数据类型只保证“由字母构成”，论文的输入限制要另外写成命题。</p>
+<h2 id="03-lean-2">二　把论文的量词写成类型</h2>
+<h3>对象、判定与证据</h3>
+<p>在 (n : Nat) 中 n 是数据，在 (h : 0 &lt; n) 中 h 是一份证明。P : Prop 表示 P 本身是命题。一个带参数的 theorem 等价于一个给定输入和假设就能产生结论证明的函数。显式参数用圆括号，隐式参数用花括号，例如 {w : Word} 可由后面 nd : w.Nodup 的类型推断。@legal_push_iff 在 #check 时显式显示参数信息。namespace 管作用域，open 只缩短名字。private 定理通常应由所在模块内的公开接口提供给下游。</p>
+<h3>一次往返、首次到达、全局最大</h3>
+<p class="source" style="break-after:avoid"><small>ZhangOriginal.lean · 第 100–101 行</small></p><pre><code>def Cyclic (w : Word) := ∃t, 0&lt;t ∧ run t w=w
+def FirstAt (t : Nat) (w : Word) := Cyclic (run t w) ∧ ∀s&lt;t, ¬Cyclic (run s w)</code></pre>
+<p class="source" style="break-after:avoid"><small>ZhangOriginal.lean · 第 106–107 行</small></p><pre><code>def MinimallySorted (N : Nat) (w : Word) : Prop :=
+  Ordinary N w ∧ ∃t, FirstAt t w ∧ ∀v, Ordinary N v → Cyclic (run t v)</code></pre>
+<p>逐层读最后一行。首先 w 必须是阶 N 的普通排列；其次要交付一个自然数 t，以及 w 首次在第 t 趟进入周期的证明；最后要对任意阶 N 排列 v 证明它在相同的 t 趟时已经在周期上。∀s&lt;t, Q s 展开为 ∀ s, s&lt;t → Q s，¬P 展开为 P → False。检查 FirstAt 时，第一个合取项给出“现在已到”，第二个给出“更早都未到”。若 t=0，后半对自然数真空成立。Cyclic 要求正数趟后回来，所以一个已经在二周期上的状态也满足它。</p>
+<p>两个时刻 t 和 u 同时是同一个 w 的首次入环时间会怎样？假设 u&lt;t，则 ht.2 u 可以从 u&lt;t 推出 ¬Cyclic (run u w)，而 hu.1 刚好证明这个命题的正面。矛盾排除 u&lt;t，得到 t≤u。交换 t,u 得 u≤t，由反对称性结论相等。这个例子把“首次”中较少用到的否定条件变成实际证据。</p>
+<p class="source" style="break-after:avoid"><small>LeanWorkshop.lean · 第 47–51 行</small></p><pre><code>theorem firstUnique {t u : Nat} {w : Word}
+    (ht : FirstAt t w) (hu : FirstAt u w) : t=u := by
+  apply Nat.le_antisymm
+  · exact Nat.le_of_not_gt (fun h =&gt; ht.2 _ h hu.1)
+  · exact Nat.le_of_not_gt (fun h =&gt; hu.2 _ h ht.1)</code></pre>
+<h3>证明语法小词典</h3>
+<p>intro 把全称变量或蕴涵前提移到左栏。exact e 要求 e 的类型与当前目标一致。apply f 根据 f 的结论与目标匹配，把所需参数变成新目标。constructor 可把 P ↔ Q 分成两个方向，亦可把 P ∧ Q 分成两项。用 ⟨p,q⟩ 同时交付两项，h.1 和 h.2 取出合取的两侧。对于 ↔，h.mp 从左到右，h.mpr 从右到左。fun x =&gt; e 构造一个映射或蕴涵的证明，_ 让 Lean 根据上下文补参数，?_ 为稍后处理的子目标。</p>
+<p>obtain ⟨x,hx⟩ := ex 从存在证明取得见证及其性质。cases 拆构造器，rcases 可以嵌套拆元组和析取，rintro 将引入与拆分合并。have eq := … 在本地记录中间结论。rfl 用定义归约后的相等关掉目标，rw [e] 按等式从左往右改写，rw [←e] 反向改写，rw [e] at h 在假设中改写。simp 借助带 simp 标记的引理做化简，simp only [a,b] 限制允许的重写规则，simpa … using h 同时化简目标与现成证明的类型。omega 处理自然数与整数的线性算术约束。对含变量的非线性乘积或结构性不变量，应先建立相应引理。</p>
+<h3>练习与解答</h3>
+<p><strong>练习 1　若 FirstAt 0 w 成立，是否能推出 pass w=w？把能直接推出的命题写清楚。</strong></p>
+<p>解　h.1 化为 Cyclic w；从中取得某个正的 t 和 run t w=w。时刻 0 指“输入已经在周期上”，它没有规定最小回返时间为 1。例如两个字母的普通排列运行一趟会交换次序，两趟返回。FirstAt 的第二项在此只须接受一个不可能的 s&lt;0。</p>
+<p><strong>练习 2　在 firstUnique 的第一分支中，分别写出函数体 ht.2 u h 和整个函数 fun (h : u&lt;t) =&gt; ht.2 u h 的类型。再将 hu.1 作为末个参数传入函数体，会得到什么？</strong></p>
+<div style="break-inside:avoid"><p>解　假定 h : u&lt;t。以下三行依次给出函数体、包上参数的函数、补足参数后的函数及其类型。</p>
+<pre><code>ht.2 u h                           : ¬Cyclic (run u w)
+(fun (h : u&lt;t) =&gt; ht.2 u h)        : (u&lt;t) → ¬Cyclic (run u w)
+(fun (h : u&lt;t) =&gt; ht.2 u h hu.1)   : (u&lt;t) → False</code></pre></div>
+<p>hu.1 给出 Cyclic (run u w)，可与函数体中的否定合成 False。末行即 ¬(t&gt;u)，可交给 Nat.le_of_not_gt 得到 t≤u。</p>
+<p><strong>上机变式。</strong>在一份解压包副本中打开 learning/LeanWorkshop.lean。在文件末尾的 end 之前自行写一个 example，参数为 {t u : Nat}、{w : Word}、(ht : FirstAt t w)、(hu : FirstAt u w)，目标为 t≤u。先在纸上说明 u&lt;t 将与哪一项假设冲突，再用 Lean 完成证明。按第五节运行练习检查器，保存自己的证明与检查结果。</p>
+<h2 id="03-lean-3">三　逐行重建结构归纳</h2>
+<h3>递归调用改变了变量</h3>
+<p class="source" style="break-after:avoid"><small>StackMachine.lean · 第 367–369 行</small></p><pre><code>def iterateMachine : Nat → Word → Word
+  | 0,w =&gt; w
+  | r+1,w =&gt; iterateMachine r (machine 2 w)</code></pre>
+<p class="source" style="break-after:avoid"><small>LeanWorkshop.lean · 第 31–36 行</small></p><pre><code>theorem joinTime (u v : Nat) (w : Word) :
+    iterateMachine (u+v) w = iterateMachine v (iterateMachine u w) := by
+  induction u generalizing w with
+  | zero =&gt; simp [iterateMachine]
+  | succ u ih =&gt;
+    simpa [Nat.succ_add,iterateMachine] using ih (machine 2 w)</code></pre>
+<p>这段题目取自 MidpointTime.lean 的 iterate_add。它解释“先跑 u 次，再跑 v 次”。纸面上这一句话仿佛无需证明；Lean 的迭代函数只说明 0 与后继的计算规则，所以仍要用归纳。generalizing w 表示把 w 放回归纳命题的全称量词中。如此得到的 ih 可用于每一个新的起点。</p>
+<p>零分支的目标是 iterateMachine (0+v) w = iterateMachine v (iterateMachine 0 w)。simp [iterateMachine] 把两侧都化成 iterateMachine v w。后继分支左栏有 ih : ∀ w, iterateMachine (u+v) w = iterateMachine v (iterateMachine u w)。右栏是起点仍为 w、总趟数为 (u+1)+v 的等式。Nat.succ_add 将加法改到外层后继，展开一次迭代，左侧从 machine 2 w 跑 u+v 步，右侧从 machine 2 w 跑 u 步再跑 v 步。因此 ih (machine 2 w) 的类型恰好覆盖新目标。如果归纳时把 w 固定，得到的 ih 只描述旧起点，便无法进行这一行。</p>
+<h3>在证明对象上归纳</h3>
+<p class="source" style="break-after:avoid"><small>ExtremalStack.lean · 第 146–150 行</small></p><pre><code>inductive Extreme (h : Nat) : Nat → Nat → Word → Prop where
+  | one (j : Nat) : Extreme h j 0 (low j :: highs h)
+  | step {j r : Nat} {L R : Word} :
+      Extreme h (j+1) r (west L ++ west R) →
+      Extreme h j (r+1) (high :: (L ++ low j :: R))</code></pre>
+<p>Extreme h j r w 是带索引的命题。one 证明的词从 low j 起，后面恰好 h 个 H，参数 r=0；step 在给定子词输出属于下一层语言时，为一个以 H 开头的父词产生证明。h 是整个构造中的固定参数。j,r,w 都是索引，可随构造器改变。要证明 Extreme 的每个成员都满足某个性质，最顺手的是 induction hw，即按它的生成证据归纳。这样 step 分支收到子证明和作用于该子证明的归纳假设；若只按列表长度归纳，还得自行寻找 L、R 的拆分证据。</p>
+<p class="source" style="break-after:avoid"><small>ExtremalStack.lean · 第 152–158 行</small></p><pre><code>theorem extreme_suffix {n j r : Nat} {w : Word} (hw : Extreme (n+1) j r w) :
+    ∃ q, w = q ++ low j :: highs (n+1) := by
+  induction hw with
+  | one j =&gt; exact ⟨[],rfl⟩
+  | @step j r L R child ih =&gt;
+    obtain ⟨q,e⟩ := ih
+    exact ⟨high::L,by simp [right_input e]⟩</code></pre>
+<p>归纳的目标是产生 q，使 w=q++low j::highs (n+1)。one 时取 []，两边定义相等。step 分支的归纳假设产生子输出 west L ++ west R=q ++ low (j+1)::highs (n+1)。right_input 利用这条等式推得 R=highs (n+1)。代回父词 high::(L++low j::R)，立刻读出见证 high::L。若去掉“正数个 high”，right_input 的末字母推理就失去了使用条件。</p>
+<h3>把两个方向拼成等价</h3>
+<p class="source" style="break-after:avoid"><small>LeanWorkshop.lean · 第 38–45 行</small></p><pre><code>theorem cancelTail {n j r : Nat} {w : Word} :
+    Extreme (n+2) j r (w ++ [high]) ↔ Extreme (n+1) j r w := by
+  constructor
+  · intro h
+    obtain ⟨v,e,hv⟩ := delete_high h
+    have same : w = v := List.append_cancel_right e
+    simpa [same] using hv
+  · exact append_high</code></pre>
+<p>逐行将目标写在纸上。constructor 给出前向与逆向两个箭头。第一处 intro h 后要证 Extreme (n+1) j r w，已知给 w 追加 H 得到更高层的成员。delete_high h 给出某 v，连同 e : w++[high]=v++[high] 与 hv : Extreme (n+1) j r v。List.append_cancel_right e 消去同一后缀，得到 w=v；simpa [same] using hv 用这一等式把目标中的 w 换为 v。第二个箭头正是 append_high 的类型，exact 后不剩目标。这正是 ExtremalStack.lean 的 trailing_high_iff，改写了中间证据的局部名字。</p>
+<h3>练习与解答</h3>
+<p><strong>练习 1　用 joinTime 说明从任意 w 跑 u+1 步等于在跑完 u 步的状态上再作一次 machine 2。</strong></p>
+<p>解　将 v 实例化为 1。右边先变为 iterateMachine 1 (iterateMachine u w)，根据后继和零分支化简为 machine 2 (iterateMachine u w)。原模块 iterate_right 的证明就是给出 iterate_add u 1 w，其余由定义相等处理。</p>
+<p><strong>练习 2　消掉两个相同后缀的 high 会不会同时证明两条不同的前缀包含相同秩？写出所用引理的前提，再说明如果两边只知道长度相同会怎样。</strong></p>
+<p>解　需要前提 u++[high]=v++[high]，才能由 List.append_cancel_right 得 u=v，进而证明对应秩相同。仅有长度相同则不够，比如 [low 0,high] 与 [low 1,high]。练习文件 lengths 用 iterate_perm t w 的 length_eq 投影证明长度保持，同一轨道上保持长度和在同一趟回到完全相同的词仍是不同断言。</p>
+<h2 id="03-lean-4">四　写出论文到程序的桥梁</h2>
+<h3>为什么要求旧栈合法并且没有重项</h3>
+<p class="source" style="break-after:avoid"><small>ClassicalGuardAudit.lean · 第 49–51 行</small></p><pre><code>theorem legal_push_iff (x : Letter) (s : Word) (old : AvoidClassical s) (nd : s.Nodup) :
+    AvoidClassical (x::s) ↔ countAbove x s&lt;2 := by
+  rw [←Nat.not_le, count_threshold_iff_new_triple x s nd]</code></pre>
+<p>把旧栈称为 s，拟压入字母称为 x。新增禁形必须用到表头 x，否则同一组三个位置早已在旧栈里。这就是 old : AvoidClassical s 的作用。要出现以 x 为首的 123 或 132，需要在 s 内按出现顺序取到两个都大于 x 的字母 b,c。由于 nd : s.Nodup，b 与 c 不同，其中一个严格小于另一个，于是两种排列之一必成。反向只要看这两个位置就能推出 countAbove x s ≥ 2。注意 Sublist 表示保持先后次序选位置，中间可以跳过元素。</p>
+<p>第一行 rw 将 countAbove x s&lt;2 变成 ¬(2≤countAbove x s)，再用 count_threshold_iff_new_triple 将括号内命题换为 NewTriple x s。目标变为 AvoidClassical (x::s) ↔ ¬NewTriple x s。前向中，若给出坏的二元子序列，则 pair.cons₂ x 把 x 同时添加到模式和栈的表头，产生旧假设 ok 排除的三元组。逆向中对坏三元组的 Sublist 证据 cases：如果跳过了 x，向 old 提交旧栈中的坏三元组；如果用了 x，向 no 提交余下的两个位置。两分支推出 False。</p>
+<p class="source" style="break-after:avoid"><small>LeanWorkshop.lean · 第 18–25 行</small></p><pre><code>example : ¬NewTriple (low 0) [high, high] := by
+  rintro ⟨b,c,sub,bc⟩
+  have hb := sub.subset (by simp : b ∈ [b,c])
+  have hc := sub.subset (by simp : c ∈ [b,c])
+  simp at hb hc
+  subst b
+  subst c
+  simp [Above,atMost] at bc</code></pre>
+<p>这里保留 x=low 0，令 s=[high,high]。阈值计数给出 2；严格三元模式却无法形成。证明从任意声称存在的 b,c 出发，利用 sub.subset 把二者的成员资格转到 [high,high]，simp 迫使二者都等于 high。subst 替换后，两个严格顺序分支都要求 high 严格小于自身，化简得到矛盾。这解释了作者为何另建商词的计数机器，再在普通输入上证明 pass_agrees。把普通排列中的互异大值直接压缩为 H 后，不能机械复制经典模式判据。</p>
+<h3>从局部守卫接到原文结论</h3>
+<p>ZhangOriginal.lean 依次证明 trim_agrees、feed_agrees、pass_agrees、run_agrees。trim_agrees 的结论同时交付两种弹栈结果相等和下一栈合法。feed_agrees 归纳处理中途的输入，除了传递合法性，还要利用剩余栈是先前栈的子序列、重新排列保持 Nodup，建立新的 (w++x::rest).Nodup。得到单趟相等后，run_agrees 用 machine_perm 保证下一趟仍可调用同一引理。每个辅助结论中的不变量都回答同一个问题：递归下一次能否证明它的前提？</p>
+<p>在商词侧，先由 max_iff_midpoint 检验达靶恰好用满 2(r+1) 趟的条件，再由 actual_midpoint_iff 对照 Extreme。商词回到某个形状不直接给出带不同标签的普通排列回到原状态。PeriodicTargets.target_iff_periodic 把 Settled (r+1) (w.map (clip r)) 与 Periodic w 接起来；其前提同时限定 Ordinary (Size n r) w 及 n≤1。追踪被合并字母的次序并证明在靶上轮换，才能找回实际周期。raw_maximum_is_cyclic 把这个等价用于各个时刻，从而连到首次入环。</p>
+<h3>读懂作者怎样确定唯一的最坏时刻</h3>
+<p class="source" style="break-after:avoid"><small>ZhangOriginal.lean · 第 147–161 行</small></p><pre><code>theorem minimally_sorted_iff {N : Nat} (pos : 0&lt;N) (w : Word) :
+    MinimallySorted N w ↔ w∈minimalList N := by
+  obtain ⟨all,ex⟩:=worst_order pos
+  rw [minimalList_spec]
+  constructor
+  · rintro ⟨p,t,first,every⟩
+    have f:=(first_iff p t).mp first
+    obtain ⟨v,pv,vfirst⟩:=ex
+    have time : t=2*((N-1)/2) := by
+      apply Nat.le_antisymm
+      · exact Nat.le_of_not_gt (fun h =&gt; f.2 _ h (all w p))
+      · exact Nat.le_of_not_gt (fun h =&gt; vfirst.2 _ h ((cyclic_run pv t).mp (every v pv)))
+    exact ⟨p,time ▸ f⟩
+  · rintro ⟨p,f⟩
+    exact ⟨p,_,(first_iff p _).mpr f,fun v pv =&gt; (cyclic_run pv _).mpr (all v pv)⟩</code></pre>
+<p>记 T=2*((N-1)/2)。worst_order pos 给出 all 和 ex，前者保证每个普通排列到 T 时都在周期上，后者给出恰在 T 首次入环的一个 v。rw [minimalList_spec] 将结论右侧的列表成员关系展开成 Ordinary N w ∧ FirstPeriodicAt T w。前向取得 p,t,first,every：令 f 是 first 在阈值机器上的等价证明。要证 t≤T，假如 T&lt;t，f.2 排除 w 在 T 入环，与 all w p 冲突。要证 T≤t，假如 t&lt;T，见证 v 的 vfirst.2 排除 v 在 t 入环，与 every v pv 转换来的证据冲突。time ▸ f 按 t=T 运输证明。逆向已有最坏时刻 T，直接取 t=T，由 first_iff 的逆向恢复原映射上的首次性质，再把 all 的结论逐个转回原映射。</p>
+<h3>练习与解答</h3>
+<p><strong>练习 1　若仅知道所有点在 T 时都已入环，缺少 ex，前向证明的哪半个不等式仍成立？</strong></p>
+<p>解　t≤T 仍可由 w 自身在 T 已入环推出。T≤t 要挑一个尚未提前入环的最慢见证；若 T 是过宽的上界，所有点可能都提前入环。所以仅把暂态上界写进过滤器，不能证明该过滤器恰好枚举全局最大者。</p>
+<p><strong>练习 2　把 count_even 用在 m=3。这个程序在计算总共有多少个极值排列吗？说明等式如何得到。</strong></p>
+<p>解　把正性证明 by decide 与自然数 3 传给 count_even，定理给出长度 6 的个数等于长度 5 个数的 4 倍。乘子来自可选末值的个数，由末位构造和无重枚举得到。这个实例不需要枚举任何长度六的排列，也没有给出长度五的基数。练习文件的 sixCount 正是这个实例。</p>
+<h2 id="03-lean-5">五　把一个形式化声明验到最后</h2>
+<h3>先对声明逐字问问题</h3>
+<p>研究终点位于 Prometheus.ExtremalStack.ZhangOriginal。count_even 的正整数参数 m 只把偶数阶基数关联到前一奇数阶。last_rank_bijection 除存在外还量化另一对 (秩,词)，要求同一 z 的原像相等。standardizes_prefix 同时保证去末项后的秩映射得到小一阶的 Ordinary，并保持前缀任意两项间的 Above 比较。structure_all_iff 左侧量词要求“所有极值排列”都满足结构，它的右侧是 N=1 ∨ 5≤N。它没有断言 N=2 的每一个极值排列都违反结构；structure_two 区分两个排列。valueAt 在转自然数前先作 Int 模运算，纸面下标 −1 在长度二时查到第一项。</p>
+<p class="source" style="break-after:avoid"><small>LeanWorkshop.lean · 第 56–58 行</small></p><pre><code>example : MinimallySorted 2 [low 1,low 0] ∧ ¬Structure43 2 [low 1,low 0] := by
+  obtain ⟨hm,_,_,_,_,hf⟩ := wrapped_two_counterexample
+  exact ⟨hm,hf⟩</code></pre>
+<p>要验证某一项新断言，可先写一个 example，完整保留阶数、前提和量词，再用 #check @候选定理 检查它能否交付所需信息。先把一个猜测写成可证伪的小命题，例如“即使重复 H 也能阈值判禁形”，再用第四章的反例排查。若把索引改写为 Nat 的减法，N−3 在 N=2 时会截成 0，无法表达原来的负一位置。边界条件属于数学内容，Lean 只会检查写下的那一个命题。</p>
+<h3>用冻结输入从空缓存运行</h3>
+<p>解压交付包，在研究目录（内有 lean 和 learning）打开终端，先用 <code>python3 --version</code> 确认 Python 3 可运行。首次安装 Lean，可按操作系统安装版本管理器 elan，再打开新终端。<a href="https://lean-lang.org/install/manual/">Lean 官方安装指南</a>。</p>
+<p>以下是 macOS 或 Linux 的 shell 命令。第一行安装 lean/lean-toolchain 指定的版本；第二行在该文件所在目录查询实际编译器的绝对路径。已有同版本编译器时，也可直接把 LEAN 设为该文件的绝对路径。</p>
+<pre><code>elan toolchain install leanprover/lean4:v4.19.0
+export LEAN="$(cd lean &amp;&amp; elan which lean)"
+"$LEAN" --version
+python3 ../../scripts/verify.py --lean-only
+python3 learning/check_lean_workshop.py</code></pre>
+<p>Windows PowerShell 安装同名工具链后，依次用 <code>Push-Location lean</code>、<code>$env:LEAN = (elan which lean).Trim()</code>、<code>Pop-Location</code> 选择该编译器，用 <code>&amp; $env:LEAN --version</code> 检查版本。然后在研究目录运行上面两个 Python 脚本；若 Python 启动器为 py，可将 python3 换成 py -3。</p>
+<p>第一条 Python 命令编译研究模块并检查全部 208 个公开定理的公理依赖；第二条在独立临时目录内重新编译同一批 17 个模块，再检查 LeanWorkshop.lean。每个模块用 lean -o 写入 .olean，设置 LEAN_PATH 让后继模块找到已检查的接口。这样既绕开旧的构建缓存，也避免把产物混入冻结输入。修改练习文件后重跑第二条即可。若直接对练习文件运行 lean 并得到 unknown module prefix，通常是尚未构建上游 .olean 或 LEAN_PATH 没有指向它们。</p>
+<p>复核时可看到版本 4.19.0、提交 6caaee842e94、两个 #eval sample 相关输出依次为秩序列 [1,0,2] 与 [2,0,1]，末行是下方英文提示。若要观察中间证明状态，可在解压包副本的 learning/LeanWorkshop.lean 某步后插入 trace_state，再运行同一检查流程并查看该步的 ⊢；也可在 Lean 编辑器的信息面板逐行移动光标。工作区应始终使用匹配的模块搜索路径。</p>
+<pre><code>17 source modules and LeanWorkshop.lean checked.</code></pre>
+<h3>为什么区分 Std、Mathlib 与公理</h3>
+<p>根模块 import Std，其他模块导入本项目模块，部分也显式导入 Std。这组源码随该 Lean 发行版完成构建；重建命令无须下载 Mathlib。List.Perm、List.Sublist、simp、omega 在这里已通过现有导入可用。使用其他教程的 Mathlib 专用引理或 tactic 前，应先在本项目导入链下用 #check 或小例题检验。Lake 是项目构建工具，本输入的 Python 脚本直接调 Lean 并自行排好模块顺序。</p>
+<p>运行 #print axioms 可列出被查询定理传递依赖的公理。此次 trailing_high_iff 显示 propext、Quot.sound；最终 count_even 还显示 Classical.choice。propext 把命题等价转成命题相等，Quot.sound 将商关系中的等价代表元映为相等的商元素，Classical.choice 可从非空性选取元素。脚本拒绝编译失败、警告和输出中的 sorryAx。maximizers 是 noncomputable section 中以经典可判定性对数学谓词过滤所得的定义；其列表长度可以成为计数定理的对象。要运行模拟，应求值可执行的 pass、run 或 machine，这也解释了本书把计算检查与一般定理分别呈现的原因。</p>
+<h3>练习与解答</h3>
+<p><strong>练习 1　有人仅运行 #eval pass sample 并把期望结果记入报告。还要检查哪些内容，才能声称自己复现了 count_even？</strong></p>
+<p>解　先按发布版清单核对文件的散列，再核对编译器版本，再在清空的临时模块缓存中顺序编译到 ZhangOriginal。找到 #print axioms count_even 输出并检查定理类型和假设，了解它依赖的 maximizers_eq、zhang_conjecture_4_4 与枚举无重性。最后可用 sixCount 确认能够从自己的文件导入并实例化该声明。单点计算只检查一条给定轨道。</p>
+<p><strong>练习 2　如何从一份长错误信息中判断修错方向？以两个场景说明。</strong></p>
+<p>解　若错误发生在 import ZhangOriginal，先检查 .olean 搜索路径和上游首次编译失败的模块，此时还未进入证明。如果错误发生在 simpa using ih，先就地观察目标及 ih 的完整类型。例如 joinTime 的后继步要求 ih 对 machine 2 w 可用；若 ih 中 w 已固定，则回到归纳行添加 generalizing w。等式只差括号时，再考虑 List.append_assoc 等具体重写引理。</p>
+</section><section><h1 id="04-laboratory-0">实验讲习：一条轨道连接四个证明步骤</h1>
+<p>先用纸盖住时刻 0 以下的所有行；在屏幕上可先只抄初态，然后移开表格。输入 32145，约定从左向右进栈，栈顶在左。先预测哪一步能再次看到完全相同的排列，再实际迭代。这里 N=5，k=2。普通排列中 3、4、5 都是高秩；记录它们三者的相对阅读次序，才能观察周期。</p>
+<table><thead><tr><th>已做轮数</th><th>实际排列</th><th>投影</th><th>高秩阅读次序</th><th>2 与 1 的位置</th></tr></thead><tbody><tr><td>0</td><td>32145</td><td>H21HH</td><td>345</td><td>2, 3</td></tr><tr><td>1</td><td>25413</td><td>2HH1H</td><td>543</td><td>1, 4</td></tr><tr><td>2</td><td>45312</td><td>HHH12</td><td>453</td><td>5, 4</td></tr><tr><td>3</td><td>53214</td><td>HH21H</td><td>534</td><td>3, 4</td></tr><tr><td>4</td><td>32415</td><td>H2H1H</td><td>345</td><td>2, 4</td></tr><tr><td>5</td><td>42513</td><td>H2H1H</td><td>453</td><td>2, 4</td></tr><tr><td>6</td><td>52314</td><td>H2H1H</td><td>534</td><td>2, 4</td></tr><tr><td>7</td><td>32415</td><td>H2H1H</td><td>345</td><td>2, 4</td></tr></tbody></table>
+<p>核对第二列，t=7 的状态等于 t=4 的状态。自己画环时，从 t=6 画箭头回到 t=4；t=4 的下一状态在 t=5。第三列的投影在这三步保持固定，高秩继续轮转。首次进入环是 t=4，首次见到重复状态是 t=7。</p>
+<h2 id="04-laboratory-1">为什么这个压缩词最慢</h2>
+<p>投影 H21HH 在第一次变换后以 2 开始，正是 k−1=1 轮时的检查对象。第二轮的末字母是 2，因为上一次的首字母沉底。此时 2 必须从位置 5 移到目标位置 2，至少跨 3 格。第二轮结束时已完全捕获，此后 2 每轮至多左移两格，因此还要至少两轮。上界 2k=4 保证恰好达到。这个例子把位移下界与捕获给出的上界接在一起。练习时另取 HH21H，用同一判据预测它慢不慢，再验算。</p>
+<h2 id="04-laboratory-2">改变末位的反向实验</h2>
+<p>由奇阶父排列 32145 取末位秩 r=3。旧值 3、4、5 各加一，得到 42156，再添 3 得 421563。偶阶长度 6 也有 k=2，因此去掉末位高秩与重新编号时保留 1、2 的位置和次序。反向操作先记末位 3，再把前五个数按大小编号，回到 32145。这直接核查两个复合映射中的一个。另一个方向从任一偶阶极大元取它的末位 r，然后做相反的增秩操作；每个前缀值要么小于 r 保持原值，要么大于 r 先减一再加一。末位本身也被放回，因此恢复整个原排列。</p>
+<h2 id="04-laboratory-3">练习与解析</h2>
+<ol><li>只知道最后一个字母合法，足以断言偶阶排列极大吗？取 2134，末位 4≥2；标准化前缀 213 已在周期中（213→312→213）。三阶最大瞬态是 2，所以前缀未通过检验，2134 也不极大。</li>
+<li>表中每一行投影后都能做相同的栈操作吗？同时比较 5431 的初始高段。不同高秩可能提前弹出，而三个 H 可以连续入栈。引理给出整轮输出相同的投影；对齐比较应选下一次低字母处理完成或最终排空的时刻。</li>
+<li>HH21H 的第一次输出是什么？输入 2 被两个 H 阻挡，先输出 H；输入 1 再触发弹出 2，尾 H 可压入，排空得到 H2H1H。它已经到靶，因此原词用一轮到靶。第一轮的首是 H，与中点预测一致。</li>
+<li>高秩在靶上反复左移的最小正周期是多少？高秩互异时，长为 b 的线性排列在 0&lt;j&lt;b 的旋转后首项发生变化，而 b 次后相同，所求为 b。本表 b=3；把高秩合并成 H 后这一变化无法观察。</li>
+<li>如何判定枚举结果是否覆盖了所有输入？每个长度 N 的普通排列恰有 N! 个，逐项检验各深度频数之和。商词中 k 个不同低秩的位置可以依次从 N,N−1,…,N−k+1 个位置选择，共 N!/(N−k)! 种；每个有 (N−k)! 种互异高秩赋值。覆盖性还需检查生成器没有重复或遗漏，单看行数不足以排除一重一漏。</li></ol>
+<p>可执行附件 check_examples.py 使用整数和元组。从研究目录运行 <code>python3 learning/check_examples.py</code> 后，把长度 5 的输出与 5!=120 核对。把脚本最后一个实例换成 421563，并亲自解释为何最大瞬态仍为 4。代码通过逐字计数定义栈规则，通过字典首次重复分离瞬态和环，不以内置靶槽作判定。</p></section><section><h1 id="05-literature-0">读两份证明：什么可以主张为贡献</h1>
+<p>先读 Zhang 的期刊版第 5 页。猜想 4.4 比较的是两个极值集合的大小。再读 Shivam Patel 在 MathDB 问题 362948 所附公开解答的式 (5) 及第 3 节。后者已经写出正整数参数的计数关系、普通排列中点判据和逐个排列层面的末位秩双射。判断贡献时，把同一个映射的定义域、算法、逆向条件列在纸上比较。改用另一套记号或给出形式化验证不会把这个映射变为首次发现。</p>
+<h2 id="05-literature-1">从公开前缀论证读出结构条件</h2>
+<p>设 k=⌊(N−1)/2⌋，k≥2。Patel 第 2 节的 U₀ 是长度 2k−1 的前缀，包含全部低秩 1 到 k，以其最小值 1 结束，且首项大于 k。因此 1 后面都是高秩。若 N=2k+1，2k−1=N−2，末端留下两项；若 N=2k+2，2k−1=N−3，末端留下三项。N 为奇数或偶数时，高秩的最小值都等于 ⌊(N+1)/2⌋。即便前作标题只点名计数猜想，正文仍已给出足以推出大阶结构的陈述。</p>
+<h2 id="05-literature-2">商词问题可以独立提问什么</h2>
+<p>固定 k，允许任意 N≥2k+1；输入里出现 N−k 个相同的 H。问每个长度上的首次到靶时间、能否通过 F-子词递归检测极值，及相邻长度的极值集怎样对应。这是英文稿实际证明的另一种表述。Patel 的式 (2) 实际允许任意 i 及 N≥2i+1。为给定商词任取一个普通提升，观察 i=1,…,k。投影交换保证每趟投影与普通运行中这些低秩的位置一致，且两种运行对“首项是 k”给出相同答案。当所有 k 个槽同时到位时投影是唯一靶词，下一趟仍是靶词，因而这次同时到位就是全部 k 项永久到位。式 (2) 给每个 i 的永久时间上界 2i，只有 i=k 可能恰需 2k，且恰在第 k−1 趟以 k 开头时发生。故一般商词中点判据也可由先行论证加投影交换推出。类似地，Patel §2 的前缀截断计算只用 N≥2k+1，添加高值保留前缀。应分别评估本文给出的投影证明、F-子词递归及 Lean 证书。</p>
+<h2 id="05-literature-3">练习与解析</h2>
+<ol><li>假设一个前作只说“存在 n+1 个原像”，这就意味着它给出了本稿同一个双射吗？不够。要找删去哪个字母、如何标准化、允许的秩及双向极值保持。Patel 的正文明确包含这些信息。</li>
+<li>已知 U₀ 的描述，能单凭它处理 N=2 吗？此时 k=0，前缀长度公式超出适用条件。回到原文的循环下标和两个排列的轨道。</li>
+<li>数据库把帖文标成尚待验证，会不会让在后稿件取得这条双射的首发权？不会。帖文已明确公开映射与证明主张。论证的严密性、期刊是否接受这种贡献、人类作者资格三者仍要分开检查。</li></ol>
+<p>2026 年 9 月的一则公开计算记录已指出 4.3 在 2、3、4 阶出现例外并检查到 8 阶。其中二阶需区分两个排列：12 满足，21 是反例。<a href="https://github.com/the-omega-institute/trureturing/issues/7333#issuecomment-5759660114">公开计算记录</a>。</p><p>文献入口：<a href="https://ecajournal.haifa.ac.il/Volume2025/ECA2025_S2A18.pdf">Zhang 期刊版</a>、<a href="https://mathdb.com/p/362948/enumerative-conjecture-for-minimally-sorted-permutations">Patel 公开解答</a>。原始定理、历史文献与内部审查的范围请见同一版本的 reviews 和 originality 目录。</p>
+</section><section><h1 id="06-viva-0">学习路线、闭卷检验与学习自测</h1>
+<p>快速路线约 4–7 小时：手做一次 32145 的完整轨道，读两份文献的贡献比较，亲手构造 123 的全部偶阶极值子代。标准路线约 25–45 小时：顺序完成基础、原文、核心证明与实验，把每个证明压缩成一页自己的笔记，再反向展开。进阶自选路线约 50–100 小时或更久：加上空缓存 Lean 构建、逐类型核对、变式题、文献追踪、两轮无提示复述及书面答辩。以上是规划时间，进度由能否完成闭卷任务决定。</p>
+<h2 id="06-viva-1">闭卷题页</h2>
+<p>单独打印本页，或在屏幕停在本页。写下日期、用时与使用的工具。先用纸笔完成三题，再请同伴从下面的口试题追问步骤。</p>
+<ol><li>对 3142 逐趟运行直至首次重复，写下每个状态、第一趟每次提前弹出的原因、入环时间与环长。</li>
+<li>取七阶排列 4325167。预测它是否极值，求中点的首项作为证据。另给一个已经在目标槽上的七阶排列，说明两种测试各测什么。</li>
+<li>从 32145 选择一个允许的末秩，写出所得偶阶排列，反向还原。再分别说明一般情况下两个复合映射逐项恢复原词的原因。</li></ol>
+<h3>口试题</h3>
+<ol><li>研究的对象是什么？</li><li>为什么要研究这些排列？</li><li>原文已知什么？</li><li>本稿提供什么？</li><li>写出双射的精确断言。</li><li>为什么可删？</li><li>中点测试如何成立？</li><li>哪部分须与已有引理区别？</li><li>哪个步骤最易误用？</li><li>参数端点怎样处理？</li><li>Lean 为什么相关？</li><li>如何从零复现？</li><li>局限在哪里？</li><li>AI 的实质参与是什么？</li><li>人类的贡献和责任是什么？</li></ol>
+<h2 style="break-before:page" id="06-viva-2">作答后核对</h2>
+<p><b>第一题。</b>3142 → 4213 → 2314 → 3412 → 4213。第一趟读到 2 时，栈顶到底为 413，4、3 都比 2 大，先弹 4。重试 2 时只剩 3 更大，可压入，最后清栈发出 2、1、3。首次重复回到 t=1，故入环时间为 1，环长为 3。</p>
+<p><b>第二题。</b>k=3，在 t=2 读首项。4325167 的前两趟依次给 3527614、5672413，故中点首项为高秩 5，这个起点未达到最长入环时间 6。举例 4352617 的第 2、4、6 格依次为 3、2、1，故它从 t=0 已在环上。中点读数判断给定起点是否最慢；核对全部目标槽判断当前状态是否周期。</p>
+<p><b>第三题。</b>例如 r=3 给 421563；去末位 3 并降低前缀中大于 3 的各值，还原 32145。正向后再逆向时，原值小于 r 保持，原值至少为 r 的先增一再减一。逆向后再正向时，末位由所记的 r 恢复，原前缀大于 r 的值先减一再增一，较小值保持。两端都须核对。</p>
+<h3>口试评分依据</h3>
+<table><thead><tr><th>提问</th><th>合格回答中必须出现的依据</th></tr></thead><tbody>
+<tr><td>1. 研究的对象是什么？</td><td>在 S_N 上重复应用同一个贪心受限栈，按首次到达周期轨道的时间取最长者。</td></tr>
+<tr><td>2. 为什么要研究这些排列？</td><td>已知最长时间只说明最坏情况的数值；极值输入的结构与相邻阶数之间的对应是另外的问题。</td></tr>
+<tr><td>3. 原文已知什么？</td><td>Berlow 给出周期排列的槽位；Zhang 给出最大时间 2⌊(N−1)/2⌋；猜想 4.3 问形状，4.4 问数量。</td></tr>
+<tr><td>4. 本稿提供什么？</td><td>以固定截止秩 k 的合并词和递归识别证明与形式化上述结论。须指明 Patel 已公开普通排列的双射与中点刻画。</td></tr>
+<tr><td>5. 写出双射的精确断言。</td><td>m≥1，父排列长 2m−1；r 在 m 至 2m 内，前缀中不小于 r 的值增加一再附 r。反向记录末位并标准化。</td></tr>
+<tr><td>6. 为什么可删？</td><td>极值商词有确定的末尾高段，删 H 在子词上也删 H；对 k 归纳并用递归的充分方向。</td></tr>
+<tr><td>7. 中点测试如何成立？</td><td>k−1 轮后首部只能是 H 或 k；下一轮末字母为此前首字母。末 H 有提早稳定的界，末 k 的位移下界迫使 2k 轮。</td></tr>
+<tr><td>8. 哪部分须与已有引理区别？</td><td>F 是反序 hare；单靠最小元分解不能说明极值父子等价。给出活动前缀在两次运行中的共同首项传递。</td></tr>
+<tr><td>9. 哪个步骤最易误用？</td><td>举 H,H 阻挡低值的例子。在重复字母上仅检查三个不同值的经典模式会放行这一步。</td></tr>
+<tr><td>10. 参数端点怎样处理？</td><td>m=1 单列；N=1 结构真，N=2、3、4 各举反例并解释循环下标；N≥5 对应 k≥2。</td></tr>
+<tr><td>11. Lean 为什么相关？</td><td>指出可执行经典禁型 pass、周期谓词和最大性定义，打开最终类型，并解释标准公理审计及语义核对。</td></tr>
+<tr><td>12. 如何从零复现？</td><td>哈希固定输入，固定 Lean 4.19.0，空缓存编译，按独立实验列出覆盖数和所得计数，归档日志。</td></tr>
+<tr><td>13. 局限在哪里？</td><td>奇偶递推留下奇阶基数的一般公式；有限枚举不处理所有 N。普通排列主结论已有公开证明主张。</td></tr>
+<tr><td>14. AI 的实质参与是什么？</td><td>明确数学发现、证明、Lean、程序、稿件、内部复审和教材的实际 AI 主导程度。</td></tr>
+<tr><td>15. 人类的贡献和责任是什么？</td><td>如实说明发起、方向、组织，并出示后来亲自完成的审阅记录；未做的数学工作必须留空。</td></tr></tbody></table>
+<p>每题 0–2 分。0 表示答错或无法作答，1 表示能复述结论但不能给依据，2 表示能独立给出依据并处理新例。建议学习目标 25/30，第 5–7、10–11、14–15 题均需能给依据；任一题失败时回到相应证明、源码或贡献记录。换一组排列后再次验收。实际得分、日期、复核人、尚未掌握的节点均由人类填写。</p>
+</section></main></html>

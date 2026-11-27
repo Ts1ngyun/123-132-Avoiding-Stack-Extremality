@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>多少步才会进入循环？ · M06 中文快速导读</title>
+<style>
+@page{size:A4;margin:18mm 22mm 20mm;@bottom-left{content:"Project Prometheus  /  M06 中文导读";font:8pt sans-serif;color:#516463}@bottom-right{content:counter(page)"  /  7";font:8pt sans-serif;color:#516463}}
+*{box-sizing:border-box}html{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:12.2pt;color:#1d3030;line-height:1.65}body{margin:0}section{break-after:page}section:last-child{break-after:auto}h1,h2,h3,p{margin:0}h1,h2{font-size:27pt;line-height:1.3;color:#103f43;letter-spacing:-.6pt;margin:2mm 0 6mm}h3{font-size:14pt;line-height:1.45;margin:5mm 0 2mm;color:#0d5557}.small{font-size:9pt;color:#4b6765}.rule{color:#36736e;font-weight:bold;border-bottom:1.5pt solid #51827a;padding-bottom:3mm;letter-spacing:1pt;font-size:10pt}.deck{font-size:16pt;color:#17494a;line-height:1.65;margin:5mm 0}p{margin:2mm 0}table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:10.6pt;line-height:1.48}th,td{border-bottom:1px solid #cad7d4;text-align:left;padding:1.7mm 2mm}th{background:#e4eeeb;color:#175754}aside{border-left:3pt solid #51938a;padding:2mm 4mm;margin:4mm 0;background:#f0f5f2}ol,ul{padding-left:1.6em;margin:.3em 0}li{margin:1.2mm 0}code,pre,.num{font-family:ui-monospace,monospace;font-size:.86em}pre{padding:2.5mm 3mm;background:#f0f5f2;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}a{color:#135c67;text-decoration:underline}.credit{font-size:9pt;color:#4c6160}.eq{font-size:15pt;text-align:center;color:#124648;margin:4mm 0}strong{color:#103e40}
+</style></head><body>
+<section><p class="rule">配套阅读　／　排列与迭代</p><h1>多少步才会进入循环？</h1><p class="deck">从五张数字牌读懂一个计数猜想</p>
+<p>把排好序的牌交给一台机器，出来的牌未必仍有序。反复把输出从头送进去，有些排列很快开始循环，有些要绕很久。Owen Zhang 问，当牌数固定时，究竟有多少种起点会拖到最后才进入循环？</p>
+<h3>先猜一猜</h3><p>把牌写成一行，<b>32145</b> 表示依次读 3、2、1、4、5。这组牌经过四轮才进入循环。加一张牌并不总能保住这个纪录。把 <b>421563</b> 的尾数 3 擦掉，再把剩下数字按大小重编成 1 到 5，恰好得到 32145。第 4 页解释这个操作为什么能逐一数清偶数长度的纪录保持者。</p>
+<h3>读这份导读需要什么</h3><p>只需知道如何比较整数大小，以及函数能连续使用。第 2 页手跑一遍栈，第 3 页找环，第 4 页计数，第 5–6 页从具体轨道进入证明，第 7 页用 Lean 核对定理。</p>
+<aside><strong>两个问题的答案不同。</strong> Zhang 的猜想 4.4 给出相邻奇、偶长度的计数关系，对每个正整数参数都成立。猜想 4.3 约束最慢排列的首尾形状，按原文循环下标精读，其对全体极值排列成立的正阶恰为 1 和所有至少 5 的阶。</aside>
+<p class="credit">原题见 Owen Zhang 2024 年预印本及 2025 年期刊版 §4。Shivam Patel 在 MathDB 公开给出了计数双射；本项目用商词递归给出证明并在 Lean 中验证。<a href="https://arxiv.org/abs/2405.01854">Zhang 预印本</a> · <a href="https://mathdb.com/p/362948/enumerative-conjecture-for-minimally-sorted-permutations">Patel 解答</a></p></section>
+<section><p class="rule">排列模式　／　手动执行一次</p><h2>这张牌可以压进去吗？</h2>
+<p><b>排列</b>把 1 到 N 各用一次。<b>模式</b>只记录选定位置上的大小次序，所选位置可以不相邻。如 5、8、6 的相对次序是 132。栈只从同一端进出，下表中最左端是栈顶。</p>
+<p>依次读牌。若把新牌压到顶上，会使栈从顶到底出现模式 123 或 132，就先弹出栈顶写到输出，然后重试同一张牌。否则压入。输入用完后，把剩余牌从顶到底依次弹出。</p>
+<aside>已有栈是合法的，新出现的禁形必须以新牌开头。两个禁形的共同点是第一张最小。因普通牌互不相等，只要栈里有至少两张比新牌大，就一定会违规。这两张牌哪张在上只决定出现 123 还是 132。</aside>
+<table><thead><tr><th>动作</th><th>栈（顶在左）</th><th>已输出</th></tr></thead><tbody>
+<tr><td>读 3、1、4，依次压入</td><td>4　1　3</td><td>空</td></tr>
+<tr><td>读 2，4、3 都较大，先弹 4</td><td>1　3</td><td>4</td></tr>
+<tr><td>重试 2，只有 3 较大，压入</td><td>2　1　3</td><td>4</td></tr>
+<tr><td>输入耗尽，依次清栈</td><td>空</td><td>4　2　1　3</td></tr></tbody></table>
+<p>所以一轮 <b>T(3142)=4213</b>。在第二行，1 虽夹在 4 与 3 之间，仍不能阻断禁形。普通排列上的“数两张”规则稍后还会用来定义含重复字母的新机器。</p>
+<h3>自己试一次</h3><p>输入 321。读 1 前栈是 23，2 与 3 都大于 1。先弹 2，再压 1，排空给 13，故输出 213。把输出再作为输入，能得到 312。</p></section>
+<section><p class="rule">有限集合　／　一次轨道</p><h2>进入循环的时刻在哪里？</h2>
+<p>轮数 t 从 0 开始。N 张牌只有 N! 种排法，其中 N! 是 1 到 N 的乘积。一个确定的机器从相同输入总会得到相同输出，所以总会重遇某个状态；从那时起，随后的一段就会依次重演。</p>
+<div class="eq">3142 → 4213 → 2314 → 3412 → 4213 → ⋯</div>
+<p>第一次发现重复是在 t=4，回到的是 t=1 的状态。从 t=1 已经在一个三步环上。定义 <b>d(w)</b> 为从 w 出发首次进入环所需轮数；本例 d=1。若一开始就在环上，d=0。<b>M<sub>N</sub></b> 收集该长度所有达到最大 d 的排列。</p>
+<table><thead><tr><th>N</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
+<tr><th>最大 d</th><td>0</td><td>0</td><td>2</td><td>2</td><td>4</td><td>4</td><td>6</td><td>6</td></tr><tr><th>达到最大者数</th><td>1</td><td>2</td><td>2</td><td>6</td><td>6</td><td>24</td><td>120</td><td>600</td></tr></tbody></table>
+<p>Zhang 已证最大 d 是 2⌊(N−1)/2⌋，其中 ⌊·⌋ 表示向下取整。他另问这些最慢起点是否都满足若干位置条件。设 b=⌊(N+1)/2⌋。当 N≥5，首项至少 b。奇长度时 1 在位置 N−2，后两项至少 b；偶长度时 1 在位置 N−3，后三项至少 b。位置从 1 数起。</p>
+<aside><b>小阶与逆命题。</b> N=1 满足全部条件。N=2 时 12 与 21 都已在环上；后者位置 −1 按循环下标就是位置 1，读到 2。N=3、4 时所有最慢排列首项都是 1，阈值却是 2。到 N=7，4235167 和 4325167 都满足首尾条件，d 分别是 6 和 5。</aside>
+</section>
+<section><p class="rule">双射　／　把一类排列数完</p><h2>给每个偶长孩子找到父亲</h2>
+<p>取 N=2m，m≥1。如果孩子 v 最慢，记下其末项 r，再删掉它。给剩下的前缀<b>标准化</b>，即从小到大重新贴上 1 到 2m−1 的标签。所得 u 也是最慢的，而且 m≤r≤2m。</p>
+<p>反过来，任选一个最慢的奇长父排列 u 与允许的 r，把 u 中所有 ≥r 的值各加 1，为 r 留出一个空号，再把 r 追加到末尾。以下从 u=123 出发，m=2。</p>
+<table><thead><tr><th>尾秩 r</th><th>增秩后的前缀</th><th>偶长排列 v</th></tr></thead><tbody>
+<tr><td>2</td><td>134</td><td>1342</td></tr><tr><td>3</td><td>124</td><td>1243</td></tr><tr><td>4</td><td>123</td><td>1234</td></tr></tbody></table>
+<p>由 1342 恢复父排列时，134 的最小、中间、最大依次贴成 1、2、3。一般情形也如此。删添之间原本小于 r 的数字没动；原本至少为 r 的数字恰做一次增一和一次减一。尾牌本身由记录的 r 恢复。两个方向因此互逆，这便叫作<b>双射</b>。</p>
+<div class="eq">|M<sub>2m</sub>| = (m+1) |M<sub>2m−1</sub>|</div>
+<p>竖线表示集合有多少项。选择包括 r=m 和 r=2m，共 2m−m+1=m+1 种。m=1 时，父排列 1 有两个孩子 21 与 12。这个关系解释了表中的 6→24 和 120→600；从偶长度跳到下一个奇长度的起点数仍需另求。</p>
+<aside>计数的难处是证明极值性确实能沿删添双向传递。仅有尾秩条件还不够。2134 的尾牌 4 合法，但前缀 213 已在环上，孩子不属于 M₄。</aside></section>
+<section><p class="rule">商词　／　让高牌使用同一个名字</p><h2>把三张不同的大牌都写成 H</h2>
+<p>固定 k≥1，留下 1,…,k，其余字母统统写成 H，称为投影 C<sub>k</sub>。做例题时取 N=5、k=2。商词机器仍按“至少两张较大牌”决定先弹后压，两个 H 可以合在一起阻挡一个低值。</p>
+<table><thead><tr><th>轮数</th><th>普通排列</th><th>商词</th><th>读数</th></tr></thead><tbody>
+<tr><td>0</td><td>32145</td><td>H21HH</td><td>出发</td></tr><tr><td>1</td><td>25413</td><td>2HH1H</td><td>首项为 2</td></tr><tr><td>2</td><td>45312</td><td>HHH12</td><td>2 到末端</td></tr><tr><td>3</td><td>53214</td><td>HH21H</td><td>仍在环外</td></tr><tr><td>4</td><td>32415</td><td>H2H1H</td><td>首次到靶</td></tr><tr><td>5</td><td>42513</td><td>H2H1H</td><td>高牌轮换</td></tr></tbody></table>
+<p><strong>第一步。</strong> 证明 C<sub>k</sub>(T(w))=T(C<sub>k</sub>(w))。在两次读低牌之间，一段高牌可能在普通机器中先弹出若干张，商词机器则都先压入。处理下一张低牌时，计入此前已输出的高项，两边对应的高项数才能对齐。最后排空也要单独核对。于是每一轮的完整输出都能交换投影与运行的次序。</p>
+<p><strong>第二步。</strong> 第 i 个低秩的目标位置为 N−2i+1。对 k=⌊(N−1)/2⌋，所有目标位置就位后，商词固定；普通排列中的高牌则循环左移。表中第一次到靶时读出 345，下一轮读出 453，下一轮 534，再一轮回到 345。这解释为何可从商词的首次到靶读出普通排列的入环时刻。</p>
+</section>
+<section><p class="rule">证明　／　如何识别最慢的商词</p><h2>只追一次中途的首项</h2>
+<p>在任意 N≥2k+1 的商词上，最迟在 2k 轮到靶。要认出恰好用足 2k 轮的起点，可看第 k−1 轮后的首项是否等于 k。上一页 k=2，第 1 轮首项为 2，故 d=4。</p>
+<p><strong>中点为何有用？</strong> 每轮的第一张牌先沉底，最后才输出。若查到 k 在第 k−1 轮居首，第 k 轮它就在末位；其目标距末位 2k−1 格。此后它每轮至多向左移动两格，少于 k 轮赶不到。反方向还须证明其余低牌按时就位，并证明缺少这个中点首项会提早到靶。教材的记录分块与永久槽位引理承担这部分。</p>
+<p><strong>如何递归？</strong> k=1 时唯一最慢的商词为 1 后接 N−1 个 H。k≥2 时，极值起点必须以 H 开头，写成 H L 1 R。定义辅助变换 F，读到下一字母前，只要<b>栈顶</b>比它大就弹出，若相等则可压入。此时一次原机器输出为 F(L)F(R)1H。把 F(L)F(R) 中低牌的数字均减一，得到长 N−2 的孩子。父词最慢当且仅当孩子最慢。</p>
+<aside>用 H21HH 检查：L=2，R=HH，所以 F(L)F(R)=2HH。减一得 1HH，正是 k=1 的基例。反向递归由此验出原词最慢。证明两个方向都需要从同一活动前缀读到相同的中点首项。</aside>
+<p><strong>从商词回到普通排列。</strong> 递归给出末尾一定是 1 后跟 N−2k+1 个 H，而且在合格长度间添、删一个末 H 保持极值性。奇偶配对时 k=m−1，给最后的 H 贴上一个高秩，可用的就是 m 到 2m。第 4 页的双射因此对每一个起点都适用。</p>
+</section>
+<section><p class="rule">复核　／　从程序到定理</p><h2>怎样亲自核对这项结果？</h2>
+<p><strong>先用小例子检验理解。</strong> 从仓库根目录运行第一条命令，可以看到 N≤7 的完整入环时间分布。在支持的系统安装 elan 与 Lean 4.19.0 后，运行其余命令，从空的模块缓存编译证明并检查公理依赖。项目使用 Lean 发行版内的标准库。</p>
+<pre>python3 research/M06-extremal-stack-sorting/learning/check_examples.py
+elan toolchain install leanprover/lean4:v4.19.0
+python3 scripts/verify.py --lean-only</pre>
+<p><strong>Lean 读法。</strong> <code>def</code> 定义对象，<code>theorem</code> 声明须证明的命题，<code>by</code> 后跟证明，<code>#check @名字</code> 展示完整类型，<code>#print axioms 名字</code> 查询传递依赖。打开 <code>lean/ZhangOriginal.lean</code>。在其命名空间内，<code>count_even</code> 是猜想 4.4，<code>last_rank_bijection</code> 给存在与唯一性，<code>structure_all_iff</code> 给 4.3 的精确阶数。源码以 <code>low 0</code> 表示纸面数字 1；<code>valueAt</code> 接受带符号的循环位置。</p>
+<table><thead><tr><th>符号／词</th><th>阅读时要问什么</th></tr></thead><tbody>
+<tr><td>T、T<sup>t</sup>、d</td><td>一轮、做 t 轮、首次进入某个环的轮数。</td></tr>
+<tr><td>N、m、k、H</td><td>总长度、奇偶配对参数、保留的低秩数、高秩的共同名称。</td></tr>
+<tr><td>st、M<sub>N</sub>、|·|</td><td>重编秩、同长度最慢起点的集合、集合大小。</td></tr></tbody></table>
+<p><strong>已有工作与边界。</strong> Patel 已公开末位双射和普通中点，其前缀论证也推出大阶结构。2026 年 9 月的<a href="https://github.com/the-omega-institute/trureturing/issues/7333#issuecomment-5759660114">公开计算记录</a>已指出三处小阶例外。这里可实际检查的是整轮投影、商词递归及从原始栈规则开始的 Lean 证明。项目没有给出所有奇长度的闭式，也没有解决 Zhang 另一个猜想 4.5。有限枚举用来比对实现和边界；一般阶数依赖证明。项目的研究与内审主要由 AI 完成，目前没有外部人类数学审稿记录。</p>
+<p class="credit">继续阅读同目录《排列如何进入周期》及 LeanWorkshop.lean。建议先复画第 5 页轨道，再独立从 32145 和尾秩 3 构造一个六阶极值排列。<a href="https://lean-lang.org/install/">Lean 安装</a> · <a href="https://ecajournal.haifa.ac.il/Volume2025/ECA2025_S2A18.pdf">Zhang 期刊原文</a></p>
+</section></body></html>

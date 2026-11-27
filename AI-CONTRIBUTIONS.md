@@ -1,0 +1,7 @@
+# Research provenance
+
+The human initiator set the research objectives, chose M06, directed the multi-agent process, required independent checks and authorized public release. The initiator does not work as a specialist in this part of combinatorics. The record does not establish that a human discovered the bijection, verified every proof step, or conducted an external expert review.
+
+OpenAI Codex agents searched for problems and prior work, developed the quotient-word argument, wrote the Lean formalization and finite enumerators, drafted and revised the manuscript, conducted internal review, and prepared the teaching materials. The independent audit coordinator was configured as GPT-6.2 Astra with high reasoning effort. The historical record does not identify the exact model for each discovery or each delegated turn. An agent review is evidence of an internal check. It is distinct from external human peer review.
+
+An early search missed Shivam Patel's public proof on MathDB. Independent priority review identified his argument, which already gives both the count and the trailing-rank bijection. The revised manuscript credits Patel at the point of use. The intended contribution is an alternative proof using the dynamics of quotient words, recursive recognition, and an executable formal verification. Git history documents this release and does not establish priority over an earlier public result.
