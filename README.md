@@ -25,3 +25,7 @@ With Lean 4.19.0, Python 3 and a C++17 compiler installed, run `python3 scripts/
 **Preprint status:** alphaXiv AI Track — pending submission by the account holder. The tagged GitHub artifact is independently citable; a preprint identifier can be added after publication.
 
 **Cite:** Project Prometheus (2026). *A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack*, v1.0.0. [Tagged release](https://github.com/Ts1ngyun/Project-Prometheus/releases/tag/v1.0.0) · [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff). Software and formal proofs are MIT-licensed; original written materials use CC BY 4.0. [License scope](LICENSE)
+
+## Phase II · Empirical software engineering
+
+[Comparing test selections from archived CI reports](research/ci-report-identification/) studies which comparisons survive the loss of retry outcomes. The module has a separate citation, proof, experimental evidence and verification workflow.

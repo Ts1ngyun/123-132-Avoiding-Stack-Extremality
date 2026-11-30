@@ -19,3 +19,7 @@ TruReTuring 在 2026 年 9 月已经公开记录了 4.3 的小阶失败及对 4.
 内部 AI 审查已记录，尚无外部人类数学专家审定的凭据。项目发起人没有声明已亲自完成全部数学审查。[贡献说明](AI-CONTRIBUTIONS.md)
 
 alphaXiv AI Track 状态为待本人确认提交。当前可引用 Project Prometheus（2026），*A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack*，v1.0.0。[固定版本](https://github.com/Ts1ngyun/Project-Prometheus/releases/tag/v1.0.0) · [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff) · [许可证](LICENSE)
+
+## 第二阶段 · 实证软件工程
+
+[用归档测试报告比较选测策略](research/ci-report-identification/README.zh-CN.md)研究重试记录缺失时，哪些策略比较仍有确定答案。该模块单独提供引用信息、证明、实验数据与验证流程。
