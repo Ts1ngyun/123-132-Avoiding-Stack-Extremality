@@ -22,4 +22,4 @@ alphaXiv AI Track 状态为待本人确认提交。当前可引用 Project Prome
 
 ## 第二阶段 · 实证软件工程
 
-[用归档测试报告比较选测策略](research/ci-report-identification/README.zh-CN.md)研究重试记录缺失时，哪些策略比较仍有确定答案。该模块单独提供引用信息、证明、实验数据与验证流程。
+[CI Retry Evidence（CI 重试证据）](https://github.com/Ts1ngyun/CI-Retry-Evidence) 是该课题的独立仓库，研究归档测试报告可以支持哪些选测策略比较。[固定版本与引用](https://github.com/Ts1ngyun/CI-Retry-Evidence/releases/tag/v1.0.0)。

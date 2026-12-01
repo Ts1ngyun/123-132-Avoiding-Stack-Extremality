@@ -28,4 +28,4 @@ With Lean 4.19.0, Python 3 and a C++17 compiler installed, run `python3 scripts/
 
 ## Phase II · Empirical software engineering
 
-[Comparing test selections from archived CI reports](research/ci-report-identification/) studies which comparisons survive the loss of retry outcomes. The module has a separate citation, proof, experimental evidence and verification workflow.
+[CI Retry Evidence](https://github.com/Ts1ngyun/CI-Retry-Evidence) is the independent repository for comparing test selections from archived CI reports. [Study release and citation](https://github.com/Ts1ngyun/CI-Retry-Evidence/releases/tag/v1.0.0).
