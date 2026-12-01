@@ -1,6 +1,6 @@
 # Project Prometheus 开放研究档案
 
-[English](README.md) · [英文论文 PDF](research/M06-extremal-stack-sorting/manuscript/paper.pdf) · [中文教材与快速导读](research/M06-extremal-stack-sorting/learning/) · [v1.0.0 发行版](https://github.com/Ts1ngyun/Project-Prometheus/releases/tag/v1.0.0)
+[English](README.md) · [英文论文 PDF](research/M06-extremal-stack-sorting/manuscript/paper.pdf) · [中文教材与快速导读](research/M06-extremal-stack-sorting/learning/) · [v1.0.0 发行版](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.0)
 
 本项目由人类发起、选择课题、制定验证要求和管理研究。AI 承担证明探索、形式化、计算、内部审查和写作。公开档案把论文、Lean 证明、独立计算及复核记录放在一起，供读者检查和引用。
 
@@ -14,11 +14,11 @@ TruReTuring 在 2026 年 9 月已经公开记录了 4.3 的小阶失败及对 4.
 
 ## 核查与引用
 
-安装 Lean 4.19.0、Python 3 和 C++17 编译器，在根目录运行 `python3 scripts/verify.py`。一般定理的保证来自证明。有限枚举用于核对实现与表格。[复现说明](REPRODUCIBILITY.md) · [审查记录](research/M06-extremal-stack-sorting/reviews/) · [查新记录](research/M06-extremal-stack-sorting/originality/) · [GitHub Actions](https://github.com/Ts1ngyun/Project-Prometheus/actions)
+安装 Lean 4.19.0、Python 3 和 C++17 编译器，在根目录运行 `python3 scripts/verify.py`。一般定理的保证来自证明。有限枚举用于核对实现与表格。[复现说明](REPRODUCIBILITY.md) · [审查记录](research/M06-extremal-stack-sorting/reviews/) · [查新记录](research/M06-extremal-stack-sorting/originality/) · [GitHub Actions](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/actions)
 
 内部 AI 审查已记录，尚无外部人类数学专家审定的凭据。项目发起人没有声明已亲自完成全部数学审查。[贡献说明](AI-CONTRIBUTIONS.md)
 
-alphaXiv AI Track 状态为待本人确认提交。当前可引用 Project Prometheus（2026），*A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack*，v1.0.0。[固定版本](https://github.com/Ts1ngyun/Project-Prometheus/releases/tag/v1.0.0) · [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff) · [许可证](LICENSE)
+alphaXiv AI Track 状态为待本人确认提交。当前可引用 Project Prometheus（2026），*A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack*，v1.0.0。[固定版本](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.0) · [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff) · [许可证](LICENSE)
 
 ## 第二阶段 · 实证软件工程
 

@@ -8,6 +8,6 @@ python3 scripts/verify.py
 
 For the two parts separately, use `--lean-only` and `--experiments-only`. Inspect the axiom output for the final theorems in ZhangOriginal.lean. The main results are established for arbitrary positive parameters by Lean. Direct enumeration tests ordinary permutations through length ten and quotient words through length sixteen. The largest quotient row contains 57,657,600 words. The test harness compares computed results with the stored rows.
 
-The recorded local checks and the GitHub Actions runs are separate evidence. See the [CI history](https://github.com/Ts1ngyun/Project-Prometheus/actions) for the run associated with the revision used.
+The recorded local checks and the GitHub Actions runs are separate evidence. See the [CI history](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/actions) for the run associated with the revision used.
 
-The initial public proof commit `b16effaba917d695585d64ca8afcb9bb19b1c428` passed the complete workflow on a GitHub-hosted Ubuntu runner on 27 November 2026. [Run 45949358144](https://github.com/Ts1ngyun/Project-Prometheus/actions/runs/45949358144). The version tag and any later commits have their own workflow records.
+The initial public proof commit `b16effaba917d695585d64ca8afcb9bb19b1c428` passed the complete workflow on a GitHub-hosted Ubuntu runner on 27 November 2026. [Run 45949358144](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/actions/runs/45949358144). The version tag and any later commits have their own workflow records.
