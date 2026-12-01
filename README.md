@@ -1,10 +1,6 @@
-# Project Prometheus
+# Extremality for the (123,132)-avoiding stack
 
-[中文说明](README.zh-CN.md) · [English paper](research/M06-extremal-stack-sorting/manuscript/paper.pdf) · [Reproduction instructions](REPRODUCIBILITY.md) · [Version 1.0.0](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.0)
-
-Human-directed, AI-driven mathematical and scientific discovery with formal verification and reproducible research. This archive makes each published study's argument, executable formalization, finite checks, and limitations available together.
-
-## M06 · Extremality for the (123,132)-avoiding stack
+[中文说明](README.zh-CN.md) · [English paper](research/M06-extremal-stack-sorting/manuscript/paper.pdf) · [Reproduction instructions](REPRODUCIBILITY.md) · [Version 1.0.1](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.1)
 
 Read a permutation through a stack that avoids the classical patterns 123 and 132, then apply the same operation to the output until a permutation on a cycle is reached. Let Mₙ be the permutations of length n with the longest wait. Which inputs have that property, and how do their numbers change between adjacent odd and even orders?
 
@@ -24,8 +20,4 @@ With Lean 4.19.0, Python 3 and a C++17 compiler installed, run `python3 scripts/
 
 **Preprint status:** alphaXiv AI Track — pending submission by the account holder. The tagged GitHub artifact is independently citable; a preprint identifier can be added after publication.
 
-**Cite:** Project Prometheus (2026). *A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack*, v1.0.0. [Tagged release](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.0) · [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff). Software and formal proofs are MIT-licensed; original written materials use CC BY 4.0. [License scope](LICENSE)
-
-## Phase II · Empirical software engineering
-
-[CI Retry Evidence](https://github.com/Ts1ngyun/CI-Retry-Evidence) is the independent repository for comparing test selections from archived CI reports. [Study release and citation](https://github.com/Ts1ngyun/CI-Retry-Evidence/releases/tag/v1.0.0).
+**Cite:** Contributors to the (123,132)-avoiding stack study (2026). *A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack*, v1.0.1. [Tagged release](https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.1) · [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff). Software and formal proofs are MIT-licensed; original written materials use CC BY 4.0. [License scope](LICENSE)

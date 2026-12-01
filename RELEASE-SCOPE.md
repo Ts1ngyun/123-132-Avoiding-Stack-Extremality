@@ -1,6 +1,6 @@
 # Public deposit decision
 
-The deposited work is a research artifact with an AI-assisted mathematical audit. It is released under a project name. No individual is represented as having personally verified the entire proof.
+The deposited work is a research artifact with an AI-assisted mathematical audit. No individual is represented as having personally verified the entire proof.
 
 | Question from the private audit | Disposition for this release |
 |---|---|
@@ -12,4 +12,4 @@ The deposited work is a research artifact with an AI-assisted mathematical audit
 
 No external human mathematical peer review is documented. Internal checks address correctness of the encoded statement and agreement with the manuscript; they cannot establish absolute academic priority. [AI roles](AI-CONTRIBUTIONS.md) · [Current alphaXiv policy](https://www.alphaxiv.org/docs/submission-policy)
 
-At v1.0.0 there is no known unresolved P0 (fatal) or P1 (major) mathematical or priority objection blocking this GitHub deposit. The earlier personal-authorship and submission declarations remain unsigned. The project name in this archive is an attribution to the project and is not a signature on behalf of its initiator.
+At v1.0.0 there is no known unresolved P0 (fatal) or P1 (major) mathematical or priority objection blocking this GitHub deposit. The earlier personal-authorship and submission declarations remain unsigned. The collective credit in the citation metadata identifies the study contributors.

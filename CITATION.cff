@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Cite the version you used. See the paper for attribution to Zhang and Patel."
 type: software
-title: "Project Prometheus: A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack"
+title: "A quotient-word proof and Lean verification of extremality for the (123,132)-avoiding stack"
 authors:
-  - name: "Project Prometheus"
-version: 1.0.0
-date-released: 2026-11-27
+  - name: "Contributors to the (123,132)-avoiding stack study"
+version: 1.0.1
+date-released: 2026-12-02
 repository-code: "https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality"
-url: "https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.0"
+url: "https://github.com/Ts1ngyun/123-132-Avoiding-Stack-Extremality/releases/tag/v1.0.1"
 license:
   - MIT
   - CC-BY-4.0
